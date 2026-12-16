@@ -1,0 +1,392 @@
+[
+ {
+  "id": "int_and_3_tenders",
+  "category": "interim",
+  "utterance": "Hi, could I get a cheeseburger? And 3-piece tenders?",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   },
+   {
+    "id": "tenders_3",
+    "qty": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 500,
+    "kind": "interim",
+    "text": " Hi,"
+   },
+   {
+    "t": 850,
+    "kind": "interim",
+    "text": " Hi, could"
+   },
+   {
+    "t": 1150,
+    "kind": "interim",
+    "text": " Hi, could I"
+   },
+   {
+    "t": 1500,
+    "kind": "interim",
+    "text": " Hi, could I get"
+   },
+   {
+    "t": 1800,
+    "kind": "interim",
+    "text": " Hi, could I get a"
+   },
+   {
+    "t": 2300,
+    "kind": "interim",
+    "text": " Hi, could I get a cheeseburger?"
+   },
+   {
+    "t": 2900,
+    "kind": "final",
+    "text": " Hi, could I get a cheeseburger?"
+   },
+   {
+    "t": 3200,
+    "kind": "interim",
+    "text": " And"
+   },
+   {
+    "t": 4000,
+    "kind": "interim",
+    "text": " And 3"
+   },
+   {
+    "t": 4250,
+    "kind": "interim",
+    "text": " And 3-p"
+   },
+   {
+    "t": 4450,
+    "kind": "interim",
+    "text": " And 3-piece"
+   },
+   {
+    "t": 4800,
+    "kind": "interim",
+    "text": " And 3-piece tenders?"
+   },
+   {
+    "t": 5400,
+    "kind": "final",
+    "text": " And 3-piece tenders?"
+   }
+  ]
+ },
+ {
+  "id": "int_and_a_large_coke",
+  "category": "interim",
+  "utterance": "Can I get a cheeseburger? and a large coke.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   },
+   {
+    "id": "cola_l",
+    "qty": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 500,
+    "kind": "interim",
+    "text": " Can"
+   },
+   {
+    "t": 800,
+    "kind": "interim",
+    "text": " Can I"
+   },
+   {
+    "t": 1100,
+    "kind": "interim",
+    "text": " Can I get"
+   },
+   {
+    "t": 1400,
+    "kind": "interim",
+    "text": " Can I get a"
+   },
+   {
+    "t": 1900,
+    "kind": "interim",
+    "text": " Can I get a cheeseburger?"
+   },
+   {
+    "t": 2500,
+    "kind": "final",
+    "text": " Can I get a cheeseburger?"
+   },
+   {
+    "t": 2800,
+    "kind": "interim",
+    "text": " and"
+   },
+   {
+    "t": 3600,
+    "kind": "interim",
+    "text": " and a"
+   },
+   {
+    "t": 4400,
+    "kind": "interim",
+    "text": " and a large"
+   },
+   {
+    "t": 4850,
+    "kind": "interim",
+    "text": " and a large coke."
+   },
+   {
+    "t": 5450,
+    "kind": "final",
+    "text": " and a large coke."
+   }
+  ]
+ },
+ {
+  "id": "int_two_ten_piece",
+  "category": "interim",
+  "utterance": "two ten piece nuggets.",
+  "expected": [
+   {
+    "id": "nuggets_10",
+    "qty": 2
+   }
+  ],
+  "events": [
+   {
+    "t": 400,
+    "kind": "interim",
+    "text": " two"
+   },
+   {
+    "t": 1500,
+    "kind": "interim",
+    "text": " two ten"
+   },
+   {
+    "t": 1800,
+    "kind": "interim",
+    "text": " two ten piece"
+   },
+   {
+    "t": 2200,
+    "kind": "interim",
+    "text": " two ten piece nuggets."
+   },
+   {
+    "t": 2800,
+    "kind": "final",
+    "text": " two ten piece nuggets."
+   }
+  ]
+ },
+ {
+  "id": "int_a_medium_fries",
+  "category": "interim",
+  "utterance": "can I get a medium fries.",
+  "expected": [
+   {
+    "id": "fries_m",
+    "qty": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 300,
+    "kind": "interim",
+    "text": " can"
+   },
+   {
+    "t": 600,
+    "kind": "interim",
+    "text": " can I"
+   },
+   {
+    "t": 850,
+    "kind": "interim",
+    "text": " can I get"
+   },
+   {
+    "t": 1100,
+    "kind": "interim",
+    "text": " can I get a"
+   },
+   {
+    "t": 2000,
+    "kind": "interim",
+    "text": " can I get a medium"
+   },
+   {
+    "t": 2900,
+    "kind": "interim",
+    "text": " can I get a medium fries."
+   },
+   {
+    "t": 3500,
+    "kind": "final",
+    "text": " can I get a medium fries."
+   }
+  ]
+ },
+ {
+  "id": "int_plus_uh_apple_pie",
+  "category": "interim",
+  "utterance": "A cheeseburger, plus uh an apple pie.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   },
+   {
+    "id": "apple_pie",
+    "qty": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 400,
+    "kind": "interim",
+    "text": " A"
+   },
+   {
+    "t": 900,
+    "kind": "interim",
+    "text": " A cheeseburger,"
+   },
+   {
+    "t": 1500,
+    "kind": "final",
+    "text": " A cheeseburger,"
+   },
+   {
+    "t": 1800,
+    "kind": "interim",
+    "text": " plus"
+   },
+   {
+    "t": 2700,
+    "kind": "interim",
+    "text": " plus uh"
+   },
+   {
+    "t": 3700,
+    "kind": "interim",
+    "text": " plus uh an"
+   },
+   {
+    "t": 4000,
+    "kind": "interim",
+    "text": " plus uh an apple"
+   },
+   {
+    "t": 4350,
+    "kind": "interim",
+    "text": " plus uh an apple pie."
+   },
+   {
+    "t": 4950,
+    "kind": "final",
+    "text": " plus uh an apple pie."
+   }
+  ]
+ },
+ {
+  "id": "int_session_diet_cola",
+  "category": "interim",
+  "utterance": "Hi, can I get a cheeseburger? Uh, and 1 double cheeseburger. And a kids burger. Small fries. Can you make that 2? And then change the cheeseburger to a double cheeseburger. 1 coleslaw? Could I get a medium coke? A large diet cola?",
+  "expected": [
+   {
+    "id": "double_cheese",
+    "qty": 2
+   },
+   {
+    "id": "kids_burger",
+    "qty": 1
+   },
+   {
+    "id": "fries_s",
+    "qty": 2
+   },
+   {
+    "id": "coleslaw",
+    "qty": 1
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   },
+   {
+    "id": "diet_cola_l",
+    "qty": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 1100,
+    "kind": "final",
+    "text": "Hi, can I get a cheeseburger?"
+   },
+   {
+    "t": 3200,
+    "kind": "final",
+    "text": " Uh, and 1 double cheeseburger."
+   },
+   {
+    "t": 5300,
+    "kind": "final",
+    "text": " And a kids burger."
+   },
+   {
+    "t": 7400,
+    "kind": "final",
+    "text": " Small fries."
+   },
+   {
+    "t": 9500,
+    "kind": "final",
+    "text": " Can you make that 2?"
+   },
+   {
+    "t": 11600,
+    "kind": "final",
+    "text": " And then change the cheeseburger to a double cheeseburger."
+   },
+   {
+    "t": 13700,
+    "kind": "final",
+    "text": " 1 coleslaw?"
+   },
+   {
+    "t": 15800,
+    "kind": "final",
+    "text": " Could I get a medium coke?"
+   },
+   {
+    "t": 17700,
+    "kind": "interim",
+    "text": " A"
+   },
+   {
+    "t": 18100,
+    "kind": "interim",
+    "text": " A large"
+   },
+   {
+    "t": 18700,
+    "kind": "final",
+    "text": " A large diet cola?"
+   }
+  ]
+ }
+]

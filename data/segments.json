@@ -1,0 +1,198 @@
+{
+ "single_1": [
+  "Can I get a cheeseburger?"
+ ],
+ "single_2": [
+  "I'll have a crispy chicken sandwich, please."
+ ],
+ "single_3": [
+  "Can I get a ten piece nugget?"
+ ],
+ "multi_1": [
+  "Hi, can I get two cheeseburgers, ",
+  "a large fries, ",
+  "and a medium coke."
+ ],
+ "multi_2": [
+  "I'll take a bacon cheeseburger and an apple pie."
+ ],
+ "multi_3": [
+  "Let me get a spicy chicken sandwich, ",
+  "a small onion rings, ",
+  "and a chocolate shake."
+ ],
+ "qty_words": [
+  "Gimme three double cheeseburgers ",
+  "and a couple of chocolate chip cookies."
+ ],
+ "qty_digit": [
+  "Four kids burgers and 2 apple slices."
+ ],
+ "size_default": [
+  "Fries and a coke."
+ ],
+ "size_explicit": [
+  "One small lemonade and a large iced tea."
+ ],
+ "size_two": [
+  "Two large fries and two small cokes."
+ ],
+ "size_fix_1": [
+  "I'd like a cheeseburger and fries, ",
+  "actually make that a large."
+ ],
+ "size_fix_2": [
+  "Can I get a medium coke? ",
+  "No wait, make it a small."
+ ],
+ "size_bare": [
+  "I'll have fries, ",
+  "large."
+ ],
+ "swap_1": [
+  "I'll have a cheeseburger, ",
+  "actually, change that to a bacon cheeseburger."
+ ],
+ "swap_2": [
+  "Two crispy chicken sandwiches and a coke, ",
+  "no wait, make the coke a lemonade."
+ ],
+ "swap_3": [
+  "A veggie burger, ",
+  "scratch that, a grilled chicken sandwich instead."
+ ],
+ "cancel_1": [
+  "Two cheeseburgers and fries, ",
+  "remove the fries."
+ ],
+ "cancel_2": [
+  "A cola and a vanilla shake, ",
+  "never mind the shake."
+ ],
+ "cancel_3": [
+  "A sundae and a brownie, ",
+  "cancel the sundae."
+ ],
+ "qty_fix_1": [
+  "Three cheeseburgers, ",
+  "actually make it two."
+ ],
+ "qty_fix_2": [
+  "I'll have a crispy chicken sandwich, ",
+  "two of those."
+ ],
+ "additive_1": [
+  "A cheeseburger, ",
+  "and another cheeseburger."
+ ],
+ "additive_2": [
+  "Large fries, ",
+  "one more large fries, ",
+  "plus a coke."
+ ],
+ "restate_1": [
+  "Two cheeseburgers, ",
+  "yeah, two cheeseburgers, ",
+  "and a coke."
+ ],
+ "restate_2": [
+  "Let me get a mushroom swiss burger. ",
+  "One mushroom swiss burger, ",
+  "and a small root beer."
+ ],
+ "filler_1": [
+  "Um, uh, let me get, ",
+  "um, a spicy chicken sandwich."
+ ],
+ "filler_2": [
+  "Hmm, let me see, ",
+  "I'll have two ten piece nuggets, ",
+  "uh, and a water."
+ ],
+ "done_1": [
+  "Two cheeseburgers and a large coke. ",
+  "That's it."
+ ],
+ "done_2": [
+  "A hot fudge sundae, ",
+  "and a coffee, ",
+  "that'll be all, thank you."
+ ],
+ "asr_1": [
+  "Can I get a cheese burger and a coca cola?"
+ ],
+ "complex_1": [
+  "Hi, I'll have a smokehouse burger, ",
+  "two large fries, ",
+  "actually make that one large fries, ",
+  "and a strawberry shake, ",
+  "that's everything."
+ ],
+ "h_single_1": [
+  "Could I please get a double cheeseburger and a diet coke?"
+ ],
+ "h_multi_1": [
+  "I'd like the grilled chicken sandwich with a small iced tea."
+ ],
+ "h_qty_1": [
+  "Four mozzarella sticks, ",
+  "and a side salad."
+ ],
+ "h_size_1": [
+  "Could I get a large lemonade ",
+  "and a large root beer?"
+ ],
+ "h_size_fix_1": [
+  "Give me a small onion rings, ",
+  "hold on, bump that up to a large."
+ ],
+ "h_swap_1": [
+  "Two bbq burgers, ",
+  "oh wait, switch those to veggie burgers."
+ ],
+ "h_cancel_1": [
+  "I want a coffee, an orange juice, and a cookie. ",
+  "Forget the orange juice."
+ ],
+ "h_qty_fix_1": [
+  "One hamburger, ",
+  "make that three."
+ ],
+ "h_additive_1": [
+  "Could I get an apple pie? ",
+  "Also add a hot fudge sundae."
+ ],
+ "h_restate_1": [
+  "I'd like two jalapeno burgers. ",
+  "Two jalapeno burgers, yes."
+ ],
+ "h_filler_done": [
+  "Uh, so, I think I'll have, um, the chicken wrap and a milk. ",
+  "I'm good."
+ ],
+ "h_multi_2": [
+  "Let's do a six piece nuggets, ",
+  "a small fries, ",
+  "and a medium lemonade. ",
+  "That's all I need."
+ ],
+ "h_swap_2": [
+  "Can I get a cheeseburger and a coke, ",
+  "actually, make the cheeseburger a double."
+ ],
+ "h_qty_2": [
+  "Two brownies and a couple of apple slices."
+ ],
+ "h_cancel_2": [
+  "A bacon burger and fries, ",
+  "no fries. ",
+  "Add a coleslaw instead."
+ ],
+ "bug_and_tenders": [
+  "A cheeseburger and 3-piece tenders."
+ ],
+ "bug_make_it_two": [
+  "Three cheeseburgers, ",
+  "make it two."
+ ]
+}

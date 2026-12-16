@@ -1,0 +1,29 @@
+{
+  "name": "drivethru-voice-order",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "English drive-thru voice-order demo (Soniox / Web Speech + TypeSafe Jev): six selectable estimation approaches and an offline eval harness",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "JEV_MOCK=1 tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "eval": "tsx src/eval.ts",
+    "eval:minimum_state": "tsx src/eval-minimum_state.ts",
+    "eval:typed": "tsx src/eval-typed.ts",
+    "eval:all": "tsx scripts/eval-all.ts --estimator all",
+    "ping": "tsx src/ping.ts"
+  },
+  "dependencies": {
+    "@typesafe-ai/sdk": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

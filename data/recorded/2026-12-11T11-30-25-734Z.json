@@ -1,0 +1,1300 @@
+{
+ "category": "recorded",
+ "utterance": "I'll get a chocolate shake, an apple hand pie, and. 2 orange juice.",
+ "expected": [
+  {
+   "id": "shake_chocolate",
+   "qty": 1
+  },
+  {
+   "id": "apple_pie",
+   "qty": 1
+  },
+  {
+   "id": "orange_juice",
+   "qty": 2
+  }
+ ],
+ "note": "",
+ "asr": "soniox",
+ "msgs": [
+  {
+   "t": 676,
+   "audioMs": 200,
+   "tokens": []
+  },
+  {
+   "t": 1791,
+   "audioMs": 1320,
+   "tokens": []
+  },
+  {
+   "t": 1913,
+   "audioMs": 1440,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2049,
+   "audioMs": 1560,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2276,
+   "audioMs": 1800,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2415,
+   "audioMs": 1960,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2566,
+   "audioMs": 2080,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2789,
+   "audioMs": 2320,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2891,
+   "audioMs": 2400,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ake",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.651,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3614,
+   "audioMs": 3160,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ake",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " and",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.993,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3836,
+   "audioMs": 3360,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ake",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " and",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": " ap",
+     "start_ms": 2280,
+     "end_ms": 2340,
+     "confidence": 0.949,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3999,
+   "audioMs": 3520,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ake",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " and",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": " ap",
+     "start_ms": 2280,
+     "end_ms": 2340,
+     "confidence": 0.949,
+     "is_final": false
+    },
+    {
+     "text": "ple",
+     "start_ms": 2400,
+     "end_ms": 2460,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4310,
+   "audioMs": 3840,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ake",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " and",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": " ap",
+     "start_ms": 2280,
+     "end_ms": 2340,
+     "confidence": 0.949,
+     "is_final": false
+    },
+    {
+     "text": "ple",
+     "start_ms": 2400,
+     "end_ms": 2460,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " hand",
+     "start_ms": 2640,
+     "end_ms": 2700,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4440,
+   "audioMs": 3960,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ake",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " and",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": " ap",
+     "start_ms": 2280,
+     "end_ms": 2340,
+     "confidence": 0.949,
+     "is_final": false
+    },
+    {
+     "text": "ple",
+     "start_ms": 2400,
+     "end_ms": 2460,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " hand",
+     "start_ms": 2640,
+     "end_ms": 2700,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " p",
+     "start_ms": 2940,
+     "end_ms": 3000,
+     "confidence": 0.777,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4568,
+   "audioMs": 4080,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "ak",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.349,
+     "is_final": false
+    },
+    {
+     "text": "e,",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.893,
+     "is_final": false
+    },
+    {
+     "text": " an",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " ap",
+     "start_ms": 2220,
+     "end_ms": 2280,
+     "confidence": 0.88,
+     "is_final": false
+    },
+    {
+     "text": "ple",
+     "start_ms": 2400,
+     "end_ms": 2460,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " hand",
+     "start_ms": 2640,
+     "end_ms": 2700,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " p",
+     "start_ms": 2940,
+     "end_ms": 3000,
+     "confidence": 0.991,
+     "is_final": false
+    },
+    {
+     "text": "ie,",
+     "start_ms": 3060,
+     "end_ms": 3120,
+     "confidence": 0.992,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5064,
+   "audioMs": 4600,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 360,
+     "end_ms": 420,
+     "confidence": 0.991,
+     "is_final": true
+    },
+    {
+     "text": "'",
+     "start_ms": 420,
+     "end_ms": 480,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ll",
+     "start_ms": 480,
+     "end_ms": 540,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " get",
+     "start_ms": 540,
+     "end_ms": 600,
+     "confidence": 0.998,
+     "is_final": true
+    },
+    {
+     "text": " a",
+     "start_ms": 720,
+     "end_ms": 780,
+     "confidence": 0.979,
+     "is_final": true
+    },
+    {
+     "text": " ch",
+     "start_ms": 840,
+     "end_ms": 900,
+     "confidence": 0.992,
+     "is_final": true
+    },
+    {
+     "text": "oc",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ol",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ate",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " sh",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "ak",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 0.349,
+     "is_final": true
+    },
+    {
+     "text": "e,",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.893,
+     "is_final": true
+    },
+    {
+     "text": " an",
+     "start_ms": 2100,
+     "end_ms": 2160,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " ap",
+     "start_ms": 2220,
+     "end_ms": 2280,
+     "confidence": 0.88,
+     "is_final": true
+    },
+    {
+     "text": "ple",
+     "start_ms": 2400,
+     "end_ms": 2460,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " hand",
+     "start_ms": 2640,
+     "end_ms": 2700,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " p",
+     "start_ms": 2940,
+     "end_ms": 3000,
+     "confidence": 0.991,
+     "is_final": true
+    },
+    {
+     "text": "ie,",
+     "start_ms": 3060,
+     "end_ms": 3120,
+     "confidence": 0.992,
+     "is_final": true
+    },
+    {
+     "text": " and",
+     "start_ms": 3900,
+     "end_ms": 3960,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": ".",
+     "start_ms": 3960,
+     "end_ms": 3960,
+     "confidence": 0.889,
+     "is_final": true
+    },
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 5973,
+   "audioMs": 5520,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 4400,
+     "end_ms": 4460,
+     "confidence": 0.973,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 6114,
+   "audioMs": 5640,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 4400,
+     "end_ms": 4460,
+     "confidence": 0.973,
+     "is_final": true
+    },
+    {
+     "text": " or",
+     "start_ms": 4640,
+     "end_ms": 4700,
+     "confidence": 0.99,
+     "is_final": true
+    },
+    {
+     "text": "ange",
+     "start_ms": 4760,
+     "end_ms": 4820,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " ju",
+     "start_ms": 4880,
+     "end_ms": 4940,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ice.",
+     "start_ms": 4940,
+     "end_ms": 5000,
+     "confidence": 0.798,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 7165,
+   "audioMs": 6680,
+   "tokens": []
+  },
+  {
+   "t": 7822,
+   "audioMs": 7200,
+   "tokens": [
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 7995,
+   "audioMs": 7200,
+   "tokens": []
+  }
+ ],
+ "id": "rec_2026-12-11T11-30-25-734Z"
+}

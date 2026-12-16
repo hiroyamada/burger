@@ -1,0 +1,15 @@
+.env
+node_modules
+.cache
+logs/*
+!logs/eval/
+logs/eval/*
+!logs/eval/latest.json
+# recordings (undecided whether to publish)
+data/test_audio/
+# scratch work; README uses only the ui-*.png screenshots
+playground/
+*.tmp
+*.log
+.DS_Store
+data/recorded/*.webm

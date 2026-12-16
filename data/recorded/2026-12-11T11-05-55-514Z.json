@@ -1,0 +1,834 @@
+{
+ "category": "recorded",
+ "utterance": "2 Ember Classics? 1 order of the Smokehouse Burger. 2 jalapeno fire burgers. And 5 10-Piece Nuggets.",
+ "expected": [
+  {
+   "id": "ember_classic",
+   "qty": 2
+  },
+  {
+   "id": "smokehouse",
+   "qty": 1
+  },
+  {
+   "id": "jalapeno_fire",
+   "qty": 2
+  },
+  {
+   "id": "nuggets_10",
+   "qty": 5
+  }
+ ],
+ "note": "",
+ "asr": "soniox",
+ "msgs": [
+  {
+   "t": 590,
+   "audioMs": 200,
+   "tokens": []
+  },
+  {
+   "t": 1755,
+   "audioMs": 1360,
+   "tokens": []
+  },
+  {
+   "t": 2277,
+   "audioMs": 1920,
+   "tokens": [
+    {
+     "text": "2",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.85,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2414,
+   "audioMs": 2040,
+   "tokens": [
+    {
+     "text": "2",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.85,
+     "is_final": false
+    },
+    {
+     "text": " Em",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 0.984,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2583,
+   "audioMs": 2200,
+   "tokens": [
+    {
+     "text": "2",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.85,
+     "is_final": false
+    },
+    {
+     "text": " Em",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 0.984,
+     "is_final": false
+    },
+    {
+     "text": "ber",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2710,
+   "audioMs": 2320,
+   "tokens": [
+    {
+     "text": "2",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.85,
+     "is_final": true
+    },
+    {
+     "text": " Em",
+     "start_ms": 960,
+     "end_ms": 1020,
+     "confidence": 0.984,
+     "is_final": true
+    },
+    {
+     "text": "ber",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " Class",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 0.995,
+     "is_final": true
+    },
+    {
+     "text": "ics",
+     "start_ms": 1620,
+     "end_ms": 1680,
+     "confidence": 0.815,
+     "is_final": true
+    },
+    {
+     "text": "?",
+     "start_ms": 1680,
+     "end_ms": 1680,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 3728,
+   "audioMs": 3360,
+   "tokens": []
+  },
+  {
+   "t": 4698,
+   "audioMs": 4320,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4942,
+   "audioMs": 4560,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " ord",
+     "start_ms": 3480,
+     "end_ms": 3540,
+     "confidence": 0.952,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5054,
+   "audioMs": 4680,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " ord",
+     "start_ms": 3480,
+     "end_ms": 3540,
+     "confidence": 0.952,
+     "is_final": false
+    },
+    {
+     "text": "er",
+     "start_ms": 3660,
+     "end_ms": 3720,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5177,
+   "audioMs": 4800,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " ord",
+     "start_ms": 3480,
+     "end_ms": 3540,
+     "confidence": 0.952,
+     "is_final": false
+    },
+    {
+     "text": "er",
+     "start_ms": 3660,
+     "end_ms": 3720,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " of",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 0.998,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5299,
+   "audioMs": 4920,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " ord",
+     "start_ms": 3480,
+     "end_ms": 3540,
+     "confidence": 0.952,
+     "is_final": false
+    },
+    {
+     "text": "er",
+     "start_ms": 3660,
+     "end_ms": 3720,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " of",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 3840,
+     "end_ms": 3900,
+     "confidence": 0.992,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5562,
+   "audioMs": 5200,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": false
+    },
+    {
+     "text": " ord",
+     "start_ms": 3480,
+     "end_ms": 3540,
+     "confidence": 0.952,
+     "is_final": false
+    },
+    {
+     "text": "er",
+     "start_ms": 3660,
+     "end_ms": 3720,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " of",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 3840,
+     "end_ms": 3900,
+     "confidence": 0.992,
+     "is_final": false
+    },
+    {
+     "text": " Sm",
+     "start_ms": 4080,
+     "end_ms": 4140,
+     "confidence": 0.952,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5676,
+   "audioMs": 5280,
+   "tokens": [
+    {
+     "text": " 1",
+     "start_ms": 3240,
+     "end_ms": 3300,
+     "confidence": 0.651,
+     "is_final": true
+    },
+    {
+     "text": " ord",
+     "start_ms": 3480,
+     "end_ms": 3540,
+     "confidence": 0.952,
+     "is_final": true
+    },
+    {
+     "text": "er",
+     "start_ms": 3660,
+     "end_ms": 3720,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " of",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 0.998,
+     "is_final": true
+    },
+    {
+     "text": " the",
+     "start_ms": 3840,
+     "end_ms": 3900,
+     "confidence": 0.992,
+     "is_final": true
+    },
+    {
+     "text": " Sm",
+     "start_ms": 4080,
+     "end_ms": 4140,
+     "confidence": 0.952,
+     "is_final": true
+    },
+    {
+     "text": "oke",
+     "start_ms": 4200,
+     "end_ms": 4260,
+     "confidence": 0.982,
+     "is_final": true
+    },
+    {
+     "text": "house",
+     "start_ms": 4320,
+     "end_ms": 4380,
+     "confidence": 0.995,
+     "is_final": true
+    },
+    {
+     "text": " Burg",
+     "start_ms": 4560,
+     "end_ms": 4620,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "er.",
+     "start_ms": 4620,
+     "end_ms": 4680,
+     "confidence": 0.986,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 6743,
+   "audioMs": 6360,
+   "tokens": []
+  },
+  {
+   "t": 7815,
+   "audioMs": 7440,
+   "tokens": []
+  },
+  {
+   "t": 8904,
+   "audioMs": 8520,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 7500,
+     "end_ms": 7560,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 9496,
+   "audioMs": 9120,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 7500,
+     "end_ms": 7560,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " j",
+     "start_ms": 8100,
+     "end_ms": 8160,
+     "confidence": 0.852,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 9616,
+   "audioMs": 9240,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 7500,
+     "end_ms": 7560,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " j",
+     "start_ms": 8100,
+     "end_ms": 8160,
+     "confidence": 0.852,
+     "is_final": false
+    },
+    {
+     "text": "al",
+     "start_ms": 8220,
+     "end_ms": 8280,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 9760,
+   "audioMs": 9400,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 7500,
+     "end_ms": 7560,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " j",
+     "start_ms": 8100,
+     "end_ms": 8160,
+     "confidence": 0.852,
+     "is_final": false
+    },
+    {
+     "text": "al",
+     "start_ms": 8220,
+     "end_ms": 8280,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ap",
+     "start_ms": 8280,
+     "end_ms": 8340,
+     "confidence": 0.867,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 9982,
+   "audioMs": 9600,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 7500,
+     "end_ms": 7560,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " j",
+     "start_ms": 8100,
+     "end_ms": 8160,
+     "confidence": 0.852,
+     "is_final": false
+    },
+    {
+     "text": "al",
+     "start_ms": 8220,
+     "end_ms": 8280,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ap",
+     "start_ms": 8280,
+     "end_ms": 8340,
+     "confidence": 0.867,
+     "is_final": false
+    },
+    {
+     "text": "eno",
+     "start_ms": 8520,
+     "end_ms": 8580,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 10293,
+   "audioMs": 9920,
+   "tokens": [
+    {
+     "text": " 2",
+     "start_ms": 7500,
+     "end_ms": 7560,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " j",
+     "start_ms": 8100,
+     "end_ms": 8160,
+     "confidence": 0.852,
+     "is_final": true
+    },
+    {
+     "text": "al",
+     "start_ms": 8220,
+     "end_ms": 8280,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ap",
+     "start_ms": 8280,
+     "end_ms": 8340,
+     "confidence": 0.867,
+     "is_final": true
+    },
+    {
+     "text": "eno",
+     "start_ms": 8520,
+     "end_ms": 8580,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " fire",
+     "start_ms": 8760,
+     "end_ms": 8820,
+     "confidence": 0.998,
+     "is_final": true
+    },
+    {
+     "text": " b",
+     "start_ms": 9060,
+     "end_ms": 9120,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "urg",
+     "start_ms": 9120,
+     "end_ms": 9180,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ers.",
+     "start_ms": 9180,
+     "end_ms": 9240,
+     "confidence": 0.996,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 11329,
+   "audioMs": 10960,
+   "tokens": []
+  },
+  {
+   "t": 12253,
+   "audioMs": 11880,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 10800,
+     "end_ms": 10860,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 12501,
+   "audioMs": 12120,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 10800,
+     "end_ms": 10860,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " 5",
+     "start_ms": 11040,
+     "end_ms": 11100,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 12765,
+   "audioMs": 12400,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 10800,
+     "end_ms": 10860,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " 5",
+     "start_ms": 11040,
+     "end_ms": 11100,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " 1",
+     "start_ms": 11280,
+     "end_ms": 11340,
+     "confidence": 0.81,
+     "is_final": false
+    },
+    {
+     "text": "0",
+     "start_ms": 11340,
+     "end_ms": 11400,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 12926,
+   "audioMs": 12560,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 10800,
+     "end_ms": 10860,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " 5",
+     "start_ms": 11040,
+     "end_ms": 11100,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " 1",
+     "start_ms": 11280,
+     "end_ms": 11340,
+     "confidence": 0.81,
+     "is_final": true
+    },
+    {
+     "text": "0",
+     "start_ms": 11340,
+     "end_ms": 11400,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "-P",
+     "start_ms": 11460,
+     "end_ms": 11520,
+     "confidence": 0.875,
+     "is_final": true
+    },
+    {
+     "text": "ie",
+     "start_ms": 11520,
+     "end_ms": 11580,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ce",
+     "start_ms": 11580,
+     "end_ms": 11640,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " N",
+     "start_ms": 11640,
+     "end_ms": 11700,
+     "confidence": 0.997,
+     "is_final": true
+    },
+    {
+     "text": "ug",
+     "start_ms": 11700,
+     "end_ms": 11760,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "get",
+     "start_ms": 11820,
+     "end_ms": 11880,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "s.",
+     "start_ms": 11880,
+     "end_ms": 11880,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 13948,
+   "audioMs": 13560,
+   "tokens": []
+  },
+  {
+   "t": 15015,
+   "audioMs": 14640,
+   "tokens": []
+  },
+  {
+   "t": 15390,
+   "audioMs": 14800,
+   "tokens": [
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 15476,
+   "audioMs": 14800,
+   "tokens": []
+  }
+ ],
+ "id": "rec_2026-12-11T11-05-55-514Z"
+}

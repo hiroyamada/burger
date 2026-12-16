@@ -1,0 +1,706 @@
+[
+ {
+  "id": "ember_classic",
+  "name": "Ember Classic",
+  "category": "Burgers",
+  "price": 5.49,
+  "aliases": [
+   "ember classic",
+   "classic burger",
+   "classic",
+   "hamburger",
+   "plain burger",
+   "plain hamburger"
+  ],
+  "description": "Flame-grilled beef patty, pickles, onion, ketchup"
+ },
+ {
+  "id": "cheeseburger",
+  "name": "Cheeseburger",
+  "category": "Burgers",
+  "price": 5.99,
+  "aliases": [
+   "cheeseburger",
+   "cheeseburgers",
+   "cheese burger",
+   "cheese burgers"
+  ],
+  "description": "Beef patty with American cheese"
+ },
+ {
+  "id": "double_cheese",
+  "name": "Double Cheeseburger",
+  "category": "Burgers",
+  "price": 7.99,
+  "aliases": [
+   "double cheeseburger",
+   "double cheese burger",
+   "double cheese",
+   "double burger"
+  ],
+  "description": "Two patties, two slices of cheese"
+ },
+ {
+  "id": "bacon_cheese",
+  "name": "Bacon Cheeseburger",
+  "category": "Burgers",
+  "price": 7.49,
+  "aliases": [
+   "bacon cheeseburger",
+   "bacon cheese burger",
+   "bacon cheese",
+   "bacon burger"
+  ],
+  "description": "Cheeseburger with smoked bacon"
+ },
+ {
+  "id": "smokehouse",
+  "name": "Smokehouse Burger",
+  "category": "Burgers",
+  "price": 8.49,
+  "aliases": [
+   "smokehouse burger",
+   "smokehouse",
+   "smoke house",
+   "bbq burger",
+   "barbecue burger"
+  ],
+  "description": "Bacon, onion ring, smoky barbecue sauce"
+ },
+ {
+  "id": "mushroom_swiss",
+  "name": "Mushroom Swiss Burger",
+  "category": "Burgers",
+  "price": 7.99,
+  "aliases": [
+   "mushroom swiss burger",
+   "mushroom swiss",
+   "mushroom burger",
+   "swiss burger"
+  ],
+  "description": "Sauteed mushrooms and Swiss cheese"
+ },
+ {
+  "id": "jalapeno_fire",
+  "name": "Jalapeno Fire Burger",
+  "category": "Burgers",
+  "price": 7.49,
+  "aliases": [
+   "jalapeno fire burger",
+   "jalapeno burger",
+   "jalapeño burger",
+   "fire burger",
+   "spicy burger",
+   "spicy beef burger"
+  ],
+  "description": "Pepper jack, jalapenos, hot sauce"
+ },
+ {
+  "id": "veggie_burger",
+  "name": "Garden Veggie Burger",
+  "category": "Burgers",
+  "price": 6.99,
+  "aliases": [
+   "garden veggie burger",
+   "veggie burger",
+   "veggie",
+   "vegetarian burger",
+   "garden burger",
+   "plant burger"
+  ],
+  "description": "Plant-based patty with lettuce and tomato"
+ },
+ {
+  "id": "kids_burger",
+  "name": "Kids Burger",
+  "category": "Burgers",
+  "price": 3.99,
+  "aliases": [
+   "kids burger",
+   "kid's burger",
+   "kids hamburger",
+   "junior burger",
+   "child burger"
+  ],
+  "description": "Small hamburger for kids"
+ },
+ {
+  "id": "crispy_chicken",
+  "name": "Crispy Chicken Sandwich",
+  "category": "Chicken",
+  "price": 6.49,
+  "aliases": [
+   "crispy chicken sandwich",
+   "crispy chicken",
+   "chicken sandwich",
+   "chicken burger",
+   "fried chicken sandwich"
+  ],
+  "description": "Crispy fried chicken breast on a brioche bun"
+ },
+ {
+  "id": "spicy_chicken",
+  "name": "Spicy Chicken Sandwich",
+  "category": "Chicken",
+  "price": 6.79,
+  "aliases": [
+   "spicy chicken sandwich",
+   "spicy chicken",
+   "hot chicken sandwich",
+   "spicy chicken burger"
+  ],
+  "description": "Crispy chicken with cayenne glaze"
+ },
+ {
+  "id": "grilled_chicken",
+  "name": "Grilled Chicken Sandwich",
+  "category": "Chicken",
+  "price": 6.99,
+  "aliases": [
+   "grilled chicken sandwich",
+   "grilled chicken",
+   "grilled chicken burger"
+  ],
+  "description": "Grilled chicken breast with lettuce"
+ },
+ {
+  "id": "nuggets_6",
+  "name": "6-Piece Nuggets",
+  "category": "Chicken",
+  "price": 4.99,
+  "aliases": [
+   "6 piece nuggets",
+   "six piece nuggets",
+   "6 piece chicken nuggets",
+   "six piece chicken nuggets",
+   "six nuggets",
+   "6 nuggets",
+   "nuggets",
+   "chicken nuggets",
+   "nugget",
+   "6 piece",
+   "six piece"
+  ],
+  "description": "Six chicken nuggets"
+ },
+ {
+  "id": "nuggets_10",
+  "name": "10-Piece Nuggets",
+  "category": "Chicken",
+  "price": 7.49,
+  "aliases": [
+   "10 piece nuggets",
+   "ten piece nuggets",
+   "10 piece chicken nuggets",
+   "ten piece chicken nuggets",
+   "ten nuggets",
+   "10 nuggets",
+   "10 piece",
+   "ten piece"
+  ],
+  "description": "Ten chicken nuggets"
+ },
+ {
+  "id": "tenders_3",
+  "name": "3-Piece Tenders",
+  "category": "Chicken",
+  "price": 6.29,
+  "aliases": [
+   "3 piece tenders",
+   "three piece tenders",
+   "chicken tenders",
+   "tenders",
+   "chicken strips",
+   "three tenders",
+   "3 tenders",
+   "chicken fingers"
+  ],
+  "description": "Three hand-breaded chicken tenders"
+ },
+ {
+  "id": "chicken_wrap",
+  "name": "Chicken Ranch Wrap",
+  "category": "Chicken",
+  "price": 6.49,
+  "aliases": [
+   "chicken ranch wrap",
+   "chicken wrap",
+   "ranch wrap",
+   "wrap"
+  ],
+  "description": "Crispy chicken, lettuce, ranch in a tortilla"
+ },
+ {
+  "id": "fries_s",
+  "name": "Small Fries",
+  "category": "Sides",
+  "price": 2.29,
+  "aliases": [
+   "small fries",
+   "small french fries",
+   "kids fries"
+  ],
+  "description": "Small Fries"
+ },
+ {
+  "id": "fries_m",
+  "name": "Medium Fries",
+  "category": "Sides",
+  "price": 2.99,
+  "aliases": [
+   "fries",
+   "french fries",
+   "fry",
+   "fries order",
+   "medium fries",
+   "medium french fries",
+   "regular fries"
+  ],
+  "description": "Medium Fries"
+ },
+ {
+  "id": "fries_l",
+  "name": "Large Fries",
+  "category": "Sides",
+  "price": 3.69,
+  "aliases": [
+   "large fries",
+   "large french fries",
+   "big fries",
+   "large fry"
+  ],
+  "description": "Large Fries"
+ },
+ {
+  "id": "onion_rings_s",
+  "name": "Small Onion Rings",
+  "category": "Sides",
+  "price": 2.79,
+  "aliases": [
+   "small onion rings",
+   "small onion ring"
+  ],
+  "description": "Small Onion Rings"
+ },
+ {
+  "id": "onion_rings_m",
+  "name": "Medium Onion Rings",
+  "category": "Sides",
+  "price": 3.49,
+  "aliases": [
+   "onion rings",
+   "onion ring",
+   "rings",
+   "medium onion rings",
+   "medium onion ring",
+   "regular onion rings"
+  ],
+  "description": "Medium Onion Rings"
+ },
+ {
+  "id": "onion_rings_l",
+  "name": "Large Onion Rings",
+  "category": "Sides",
+  "price": 4.19,
+  "aliases": [
+   "large onion rings",
+   "large onion ring"
+  ],
+  "description": "Large Onion Rings"
+ },
+ {
+  "id": "side_salad",
+  "name": "Side Salad",
+  "category": "Sides",
+  "price": 2.99,
+  "aliases": [
+   "side salad",
+   "garden salad",
+   "small salad",
+   "salad"
+  ],
+  "description": "Mixed greens with tomato and cucumber"
+ },
+ {
+  "id": "mozz_sticks",
+  "name": "Mozzarella Sticks",
+  "category": "Sides",
+  "price": 4.49,
+  "aliases": [
+   "mozzarella sticks",
+   "mozzarella stick",
+   "mozz sticks",
+   "cheese sticks",
+   "mozzarella"
+  ],
+  "description": "Five breaded mozzarella sticks"
+ },
+ {
+  "id": "coleslaw",
+  "name": "Coleslaw",
+  "category": "Sides",
+  "price": 2.29,
+  "aliases": [
+   "coleslaw",
+   "cole slaw",
+   "slaw"
+  ],
+  "description": "Creamy cabbage slaw"
+ },
+ {
+  "id": "apple_slices",
+  "name": "Apple Slices",
+  "category": "Sides",
+  "price": 1.99,
+  "aliases": [
+   "apple slices",
+   "sliced apples",
+   "apples"
+  ],
+  "description": "Fresh sliced apples"
+ },
+ {
+  "id": "cola_s",
+  "name": "Small Cola",
+  "category": "Drinks",
+  "price": 1.79,
+  "aliases": [
+   "small cola",
+   "small coke",
+   "small soda"
+  ],
+  "description": "Small Cola"
+ },
+ {
+  "id": "cola_m",
+  "name": "Medium Cola",
+  "category": "Drinks",
+  "price": 2.19,
+  "aliases": [
+   "cola",
+   "coke",
+   "coca cola",
+   "coca-cola",
+   "soda",
+   "pop",
+   "medium cola",
+   "medium coke",
+   "regular cola"
+  ],
+  "description": "Medium Cola"
+ },
+ {
+  "id": "cola_l",
+  "name": "Large Cola",
+  "category": "Drinks",
+  "price": 2.59,
+  "aliases": [
+   "large cola",
+   "large coke",
+   "large soda"
+  ],
+  "description": "Large Cola"
+ },
+ {
+  "id": "diet_cola_s",
+  "name": "Small Diet Cola",
+  "category": "Drinks",
+  "price": 1.79,
+  "aliases": [
+   "small diet cola",
+   "small diet coke"
+  ],
+  "description": "Small Diet Cola"
+ },
+ {
+  "id": "diet_cola_m",
+  "name": "Medium Diet Cola",
+  "category": "Drinks",
+  "price": 2.19,
+  "aliases": [
+   "diet cola",
+   "diet coke",
+   "diet soda",
+   "diet pop",
+   "medium diet cola",
+   "medium diet coke",
+   "regular diet cola"
+  ],
+  "description": "Medium Diet Cola"
+ },
+ {
+  "id": "diet_cola_l",
+  "name": "Large Diet Cola",
+  "category": "Drinks",
+  "price": 2.59,
+  "aliases": [
+   "large diet cola",
+   "large diet coke"
+  ],
+  "description": "Large Diet Cola"
+ },
+ {
+  "id": "lemonade_s",
+  "name": "Small Lemonade",
+  "category": "Drinks",
+  "price": 1.99,
+  "aliases": [
+   "small lemonade",
+   "small lemon aid"
+  ],
+  "description": "Small Lemonade"
+ },
+ {
+  "id": "lemonade_m",
+  "name": "Medium Lemonade",
+  "category": "Drinks",
+  "price": 2.39,
+  "aliases": [
+   "lemonade",
+   "lemon aid",
+   "fresh lemonade",
+   "medium lemonade",
+   "medium lemon aid",
+   "regular lemonade"
+  ],
+  "description": "Medium Lemonade"
+ },
+ {
+  "id": "lemonade_l",
+  "name": "Large Lemonade",
+  "category": "Drinks",
+  "price": 2.79,
+  "aliases": [
+   "large lemonade",
+   "large lemon aid"
+  ],
+  "description": "Large Lemonade"
+ },
+ {
+  "id": "iced_tea_s",
+  "name": "Small Iced Tea",
+  "category": "Drinks",
+  "price": 1.79,
+  "aliases": [
+   "small iced tea",
+   "small ice tea"
+  ],
+  "description": "Small Iced Tea"
+ },
+ {
+  "id": "iced_tea_m",
+  "name": "Medium Iced Tea",
+  "category": "Drinks",
+  "price": 2.19,
+  "aliases": [
+   "iced tea",
+   "ice tea",
+   "sweet tea",
+   "unsweetened tea",
+   "tea",
+   "medium iced tea",
+   "medium ice tea",
+   "regular iced tea"
+  ],
+  "description": "Medium Iced Tea"
+ },
+ {
+  "id": "iced_tea_l",
+  "name": "Large Iced Tea",
+  "category": "Drinks",
+  "price": 2.59,
+  "aliases": [
+   "large iced tea",
+   "large ice tea"
+  ],
+  "description": "Large Iced Tea"
+ },
+ {
+  "id": "root_beer_s",
+  "name": "Small Root Beer",
+  "category": "Drinks",
+  "price": 1.79,
+  "aliases": [
+   "small root beer",
+   "small rootbeer"
+  ],
+  "description": "Small Root Beer"
+ },
+ {
+  "id": "root_beer_m",
+  "name": "Medium Root Beer",
+  "category": "Drinks",
+  "price": 2.19,
+  "aliases": [
+   "root beer",
+   "rootbeer",
+   "medium root beer",
+   "medium rootbeer",
+   "regular root beer"
+  ],
+  "description": "Medium Root Beer"
+ },
+ {
+  "id": "root_beer_l",
+  "name": "Large Root Beer",
+  "category": "Drinks",
+  "price": 2.59,
+  "aliases": [
+   "large root beer",
+   "large rootbeer"
+  ],
+  "description": "Large Root Beer"
+ },
+ {
+  "id": "water",
+  "name": "Bottled Water",
+  "category": "Drinks",
+  "price": 1.49,
+  "aliases": [
+   "bottled water",
+   "water",
+   "water bottle"
+  ],
+  "description": "Bottled spring water"
+ },
+ {
+  "id": "orange_juice",
+  "name": "Orange Juice",
+  "category": "Drinks",
+  "price": 2.49,
+  "aliases": [
+   "orange juice",
+   "oj",
+   "juice"
+  ],
+  "description": "Chilled orange juice"
+ },
+ {
+  "id": "coffee",
+  "name": "Coffee",
+  "category": "Drinks",
+  "price": 1.99,
+  "aliases": [
+   "coffee",
+   "hot coffee",
+   "black coffee",
+   "cup of coffee"
+  ],
+  "description": "Fresh brewed coffee"
+ },
+ {
+  "id": "milk",
+  "name": "Milk",
+  "category": "Drinks",
+  "price": 1.79,
+  "aliases": [
+   "milk",
+   "white milk"
+  ],
+  "description": "Cold milk"
+ },
+ {
+  "id": "shake_chocolate",
+  "name": "Chocolate Shake",
+  "category": "Drinks",
+  "price": 3.99,
+  "aliases": [
+   "chocolate shake",
+   "chocolate milkshake",
+   "chocolate milk shake"
+  ],
+  "description": "Hand-spun chocolate shake"
+ },
+ {
+  "id": "shake_vanilla",
+  "name": "Vanilla Shake",
+  "category": "Drinks",
+  "price": 3.99,
+  "aliases": [
+   "vanilla shake",
+   "vanilla milkshake",
+   "vanilla milk shake"
+  ],
+  "description": "Hand-spun vanilla shake"
+ },
+ {
+  "id": "shake_strawberry",
+  "name": "Strawberry Shake",
+  "category": "Drinks",
+  "price": 3.99,
+  "aliases": [
+   "strawberry shake",
+   "strawberry milkshake",
+   "strawberry milk shake"
+  ],
+  "description": "Hand-spun strawberry shake"
+ },
+ {
+  "id": "apple_pie",
+  "name": "Apple Hand Pie",
+  "category": "Desserts",
+  "price": 2.29,
+  "aliases": [
+   "apple hand pie",
+   "apple pie",
+   "hand pie",
+   "apple turnover"
+  ],
+  "description": "Warm cinnamon apple pie"
+ },
+ {
+  "id": "choc_cookie",
+  "name": "Chocolate Chip Cookie",
+  "category": "Desserts",
+  "price": 1.49,
+  "aliases": [
+   "chocolate chip cookie",
+   "chocolate chip cookies",
+   "choc chip cookie",
+   "cookie",
+   "cookies"
+  ],
+  "description": "Fresh-baked cookie"
+ },
+ {
+  "id": "soft_serve",
+  "name": "Soft Serve Cone",
+  "category": "Desserts",
+  "price": 1.99,
+  "aliases": [
+   "soft serve cone",
+   "soft serve",
+   "ice cream cone",
+   "vanilla cone",
+   "cone",
+   "ice cream"
+  ],
+  "description": "Vanilla soft serve in a cone"
+ },
+ {
+  "id": "sundae",
+  "name": "Hot Fudge Sundae",
+  "category": "Desserts",
+  "price": 3.29,
+  "aliases": [
+   "hot fudge sundae",
+   "fudge sundae",
+   "sundae",
+   "ice cream sundae"
+  ],
+  "description": "Soft serve with hot fudge"
+ },
+ {
+  "id": "brownie",
+  "name": "Fudge Brownie",
+  "category": "Desserts",
+  "price": 2.49,
+  "aliases": [
+   "fudge brownie",
+   "brownie",
+   "brownies",
+   "chocolate brownie"
+  ],
+  "description": "Rich chocolate brownie"
+ }
+]

@@ -1,0 +1,215 @@
+[
+ {
+  "id": "h_single_1",
+  "category": "single",
+  "utterance": "Could I please get a double cheeseburger and a diet coke?",
+  "expected": [
+   {
+    "id": "double_cheese",
+    "qty": 1
+   },
+   {
+    "id": "diet_cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_multi_1",
+  "category": "multi",
+  "utterance": "I'd like the grilled chicken sandwich with a small iced tea.",
+  "expected": [
+   {
+    "id": "grilled_chicken",
+    "qty": 1
+   },
+   {
+    "id": "iced_tea_s",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_qty_1",
+  "category": "qty",
+  "utterance": "Four mozzarella sticks, and a side salad.",
+  "expected": [
+   {
+    "id": "mozz_sticks",
+    "qty": 4
+   },
+   {
+    "id": "side_salad",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_size_1",
+  "category": "size",
+  "utterance": "Could I get a large lemonade and a large root beer?",
+  "expected": [
+   {
+    "id": "lemonade_l",
+    "qty": 1
+   },
+   {
+    "id": "root_beer_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_size_fix_1",
+  "category": "size_fix",
+  "utterance": "Give me a small onion rings, hold on, bump that up to a large.",
+  "expected": [
+   {
+    "id": "onion_rings_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_swap_1",
+  "category": "swap",
+  "utterance": "Two bbq burgers, oh wait, switch those to veggie burgers.",
+  "expected": [
+   {
+    "id": "veggie_burger",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "h_cancel_1",
+  "category": "cancel",
+  "utterance": "I want a coffee, an orange juice, and a cookie. Forget the orange juice.",
+  "expected": [
+   {
+    "id": "coffee",
+    "qty": 1
+   },
+   {
+    "id": "choc_cookie",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_qty_fix_1",
+  "category": "qty_fix",
+  "utterance": "One hamburger, make that three.",
+  "expected": [
+   {
+    "id": "ember_classic",
+    "qty": 3
+   }
+  ]
+ },
+ {
+  "id": "h_additive_1",
+  "category": "additive",
+  "utterance": "Could I get an apple pie? Also add a hot fudge sundae.",
+  "expected": [
+   {
+    "id": "apple_pie",
+    "qty": 1
+   },
+   {
+    "id": "sundae",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_restate_1",
+  "category": "restate",
+  "utterance": "I'd like two jalapeno burgers. Two jalapeno burgers, yes.",
+  "expected": [
+   {
+    "id": "jalapeno_fire",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "h_filler_done",
+  "category": "filler",
+  "utterance": "Uh, so, I think I'll have, um, the chicken wrap and a milk. I'm good.",
+  "expected": [
+   {
+    "id": "chicken_wrap",
+    "qty": 1
+   },
+   {
+    "id": "milk",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_multi_2",
+  "category": "multi",
+  "utterance": "Let's do a six piece nuggets, a small fries, and a medium lemonade. That's all I need.",
+  "expected": [
+   {
+    "id": "nuggets_6",
+    "qty": 1
+   },
+   {
+    "id": "fries_s",
+    "qty": 1
+   },
+   {
+    "id": "lemonade_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_swap_2",
+  "category": "swap",
+  "utterance": "Can I get a cheeseburger and a coke, actually, make the cheeseburger a double.",
+  "expected": [
+   {
+    "id": "double_cheese",
+    "qty": 1
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "h_qty_2",
+  "category": "qty",
+  "utterance": "Two brownies and a couple of apple slices.",
+  "expected": [
+   {
+    "id": "brownie",
+    "qty": 2
+   },
+   {
+    "id": "apple_slices",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "h_cancel_2",
+  "category": "cancel",
+  "utterance": "A bacon burger and fries, no fries. Add a coleslaw instead.",
+  "expected": [
+   {
+    "id": "bacon_cheese",
+    "qty": 1
+   },
+   {
+    "id": "coleslaw",
+    "qty": 1
+   }
+  ]
+ }
+]

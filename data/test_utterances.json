@@ -1,0 +1,512 @@
+[
+ {
+  "id": "single_1",
+  "category": "single",
+  "utterance": "Can I get a cheeseburger?",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "single_2",
+  "category": "single",
+  "utterance": "I'll have a crispy chicken sandwich, please.",
+  "expected": [
+   {
+    "id": "crispy_chicken",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "single_3",
+  "category": "single",
+  "utterance": "Can I get a ten piece nugget?",
+  "expected": [
+   {
+    "id": "nuggets_10",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "multi_1",
+  "category": "multi",
+  "utterance": "Hi, can I get two cheeseburgers, a large fries, and a medium coke.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   },
+   {
+    "id": "fries_l",
+    "qty": 1
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "multi_2",
+  "category": "multi",
+  "utterance": "I'll take a bacon cheeseburger and an apple pie.",
+  "expected": [
+   {
+    "id": "bacon_cheese",
+    "qty": 1
+   },
+   {
+    "id": "apple_pie",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "multi_3",
+  "category": "multi",
+  "utterance": "Let me get a spicy chicken sandwich, a small onion rings, and a chocolate shake.",
+  "expected": [
+   {
+    "id": "spicy_chicken",
+    "qty": 1
+   },
+   {
+    "id": "onion_rings_s",
+    "qty": 1
+   },
+   {
+    "id": "shake_chocolate",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "qty_words",
+  "category": "qty",
+  "utterance": "Gimme three double cheeseburgers and a couple of chocolate chip cookies.",
+  "expected": [
+   {
+    "id": "double_cheese",
+    "qty": 3
+   },
+   {
+    "id": "choc_cookie",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "qty_digit",
+  "category": "qty",
+  "utterance": "Four kids burgers and 2 apple slices.",
+  "expected": [
+   {
+    "id": "kids_burger",
+    "qty": 4
+   },
+   {
+    "id": "apple_slices",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "size_default",
+  "category": "size",
+  "utterance": "Fries and a coke.",
+  "expected": [
+   {
+    "id": "fries_m",
+    "qty": 1
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "size_explicit",
+  "category": "size",
+  "utterance": "One small lemonade and a large iced tea.",
+  "expected": [
+   {
+    "id": "lemonade_s",
+    "qty": 1
+   },
+   {
+    "id": "iced_tea_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "size_two",
+  "category": "size",
+  "utterance": "Two large fries and two small cokes.",
+  "expected": [
+   {
+    "id": "fries_l",
+    "qty": 2
+   },
+   {
+    "id": "cola_s",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "size_fix_1",
+  "category": "size_fix",
+  "utterance": "I'd like a cheeseburger and fries, actually make that a large.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   },
+   {
+    "id": "fries_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "size_fix_2",
+  "category": "size_fix",
+  "utterance": "Can I get a medium coke? No wait, make it a small.",
+  "expected": [
+   {
+    "id": "cola_s",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "size_bare",
+  "category": "size_fix",
+  "utterance": "I'll have fries, large.",
+  "expected": [
+   {
+    "id": "fries_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "swap_1",
+  "category": "swap",
+  "utterance": "I'll have a cheeseburger, actually, change that to a bacon cheeseburger.",
+  "expected": [
+   {
+    "id": "bacon_cheese",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "swap_2",
+  "category": "swap",
+  "utterance": "Two crispy chicken sandwiches and a coke, no wait, make the coke a lemonade.",
+  "expected": [
+   {
+    "id": "crispy_chicken",
+    "qty": 2
+   },
+   {
+    "id": "lemonade_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "swap_3",
+  "category": "swap",
+  "utterance": "A veggie burger, scratch that, a grilled chicken sandwich instead.",
+  "expected": [
+   {
+    "id": "grilled_chicken",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "cancel_1",
+  "category": "cancel",
+  "utterance": "Two cheeseburgers and fries, remove the fries.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "cancel_2",
+  "category": "cancel",
+  "utterance": "A cola and a vanilla shake, never mind the shake.",
+  "expected": [
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "cancel_3",
+  "category": "cancel",
+  "utterance": "A sundae and a brownie, cancel the sundae.",
+  "expected": [
+   {
+    "id": "brownie",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "qty_fix_1",
+  "category": "qty_fix",
+  "utterance": "Three cheeseburgers, actually make it two.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "qty_fix_2",
+  "category": "qty_fix",
+  "utterance": "I'll have a crispy chicken sandwich, two of those.",
+  "expected": [
+   {
+    "id": "crispy_chicken",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "additive_1",
+  "category": "additive",
+  "utterance": "A cheeseburger, and another cheeseburger.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "additive_2",
+  "category": "additive",
+  "utterance": "Large fries, one more large fries, plus a coke.",
+  "expected": [
+   {
+    "id": "fries_l",
+    "qty": 2
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "restate_1",
+  "category": "restate",
+  "utterance": "Two cheeseburgers, yeah, two cheeseburgers, and a coke.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "restate_2",
+  "category": "restate",
+  "utterance": "Let me get a mushroom swiss burger. One mushroom swiss burger, and a small root beer.",
+  "expected": [
+   {
+    "id": "mushroom_swiss",
+    "qty": 1
+   },
+   {
+    "id": "root_beer_s",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "filler_1",
+  "category": "filler",
+  "utterance": "Um, uh, let me get, um, a spicy chicken sandwich.",
+  "expected": [
+   {
+    "id": "spicy_chicken",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "filler_2",
+  "category": "filler",
+  "utterance": "Hmm, let me see, I'll have two ten piece nuggets, uh, and a water.",
+  "expected": [
+   {
+    "id": "nuggets_10",
+    "qty": 2
+   },
+   {
+    "id": "water",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "done_1",
+  "category": "done",
+  "utterance": "Two cheeseburgers and a large coke. That's it.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   },
+   {
+    "id": "cola_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "done_2",
+  "category": "done",
+  "utterance": "A hot fudge sundae, and a coffee, that'll be all, thank you.",
+  "expected": [
+   {
+    "id": "sundae",
+    "qty": 1
+   },
+   {
+    "id": "coffee",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "asr_1",
+  "category": "asr",
+  "utterance": "Can I get a cheese burger and a coca cola?",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   },
+   {
+    "id": "cola_m",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "complex_1",
+  "category": "complex",
+  "utterance": "Hi, I'll have a smokehouse burger, two large fries, actually make that one large fries, and a strawberry shake, that's everything.",
+  "expected": [
+   {
+    "id": "smokehouse",
+    "qty": 1
+   },
+   {
+    "id": "fries_l",
+    "qty": 1
+   },
+   {
+    "id": "shake_strawberry",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "bug_and_tenders",
+  "category": "qty_fix",
+  "utterance": "A cheeseburger and 3-piece tenders.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 1
+   },
+   {
+    "id": "tenders_3",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "bug_make_it_two",
+  "category": "qty_fix",
+  "utterance": "Three cheeseburgers, make it two.",
+  "expected": [
+   {
+    "id": "cheeseburger",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "id": "gate_new_diet",
+  "category": "regress",
+  "utterance": "Could I get a medium coke? A large diet cola?",
+  "expected": [
+   {
+    "id": "cola_m",
+    "qty": 1
+   },
+   {
+    "id": "diet_cola_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "gate_ctl_actually",
+  "category": "regress",
+  "utterance": "A medium coke, actually make that a large.",
+  "expected": [
+   {
+    "id": "cola_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "gate_ctl_bare",
+  "category": "regress",
+  "utterance": "A coke. Large.",
+  "expected": [
+   {
+    "id": "cola_l",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "id": "gate_ctl_change",
+  "category": "regress",
+  "utterance": "A medium coke, change it to a diet cola.",
+  "expected": [
+   {
+    "id": "diet_cola_m",
+    "qty": 1
+   }
+  ]
+ }
+]

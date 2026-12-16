@@ -1,0 +1,768 @@
+{
+ "category": "recorded",
+ "utterance": "I'll get a smokehouse burger, a jalapeno fire. Burger, and a large. Iced tea.",
+ "expected": [
+  {
+   "id": "smokehouse",
+   "qty": 1
+  },
+  {
+   "id": "iced_tea_l",
+   "qty": 1
+  },
+  {
+   "id": "jalapeno_fire",
+   "qty": 1
+  }
+ ],
+ "note": "",
+ "asr": "soniox",
+ "msgs": [
+  {
+   "t": 826,
+   "audioMs": 200,
+   "tokens": []
+  },
+  {
+   "t": 1891,
+   "audioMs": 1280,
+   "tokens": []
+  },
+  {
+   "t": 2807,
+   "audioMs": 2160,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2856,
+   "audioMs": 2240,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2972,
+   "audioMs": 2360,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3137,
+   "audioMs": 2520,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3215,
+   "audioMs": 2600,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sm",
+     "start_ms": 1500,
+     "end_ms": 1560,
+     "confidence": 0.621,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3360,
+   "audioMs": 2720,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sm",
+     "start_ms": 1500,
+     "end_ms": 1560,
+     "confidence": 0.621,
+     "is_final": false
+    },
+    {
+     "text": "oke",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.998,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3448,
+   "audioMs": 2800,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sm",
+     "start_ms": 1500,
+     "end_ms": 1560,
+     "confidence": 0.621,
+     "is_final": false
+    },
+    {
+     "text": "oke",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "house",
+     "start_ms": 1680,
+     "end_ms": 1740,
+     "confidence": 0.994,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3689,
+   "audioMs": 3080,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sm",
+     "start_ms": 1500,
+     "end_ms": 1560,
+     "confidence": 0.621,
+     "is_final": false
+    },
+    {
+     "text": "oke",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "house",
+     "start_ms": 1680,
+     "end_ms": 1740,
+     "confidence": 0.994,
+     "is_final": false
+    },
+    {
+     "text": " b",
+     "start_ms": 1920,
+     "end_ms": 1980,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "urg",
+     "start_ms": 1980,
+     "end_ms": 2040,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3974,
+   "audioMs": 3360,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " sm",
+     "start_ms": 1500,
+     "end_ms": 1560,
+     "confidence": 0.621,
+     "is_final": false
+    },
+    {
+     "text": "oke",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "house",
+     "start_ms": 1680,
+     "end_ms": 1740,
+     "confidence": 0.994,
+     "is_final": false
+    },
+    {
+     "text": " b",
+     "start_ms": 1920,
+     "end_ms": 1980,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "urg",
+     "start_ms": 1980,
+     "end_ms": 2040,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "er,",
+     "start_ms": 2160,
+     "end_ms": 2220,
+     "confidence": 0.996,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4504,
+   "audioMs": 3880,
+   "tokens": [
+    {
+     "text": "I",
+     "start_ms": 1020,
+     "end_ms": 1080,
+     "confidence": 0.998,
+     "is_final": true
+    },
+    {
+     "text": "'",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ll",
+     "start_ms": 1140,
+     "end_ms": 1200,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " get",
+     "start_ms": 1260,
+     "end_ms": 1320,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " a",
+     "start_ms": 1380,
+     "end_ms": 1440,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " sm",
+     "start_ms": 1500,
+     "end_ms": 1560,
+     "confidence": 0.621,
+     "is_final": true
+    },
+    {
+     "text": "oke",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.998,
+     "is_final": true
+    },
+    {
+     "text": "house",
+     "start_ms": 1680,
+     "end_ms": 1740,
+     "confidence": 0.994,
+     "is_final": true
+    },
+    {
+     "text": " b",
+     "start_ms": 1920,
+     "end_ms": 1980,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "urg",
+     "start_ms": 1980,
+     "end_ms": 2040,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "er,",
+     "start_ms": 2160,
+     "end_ms": 2220,
+     "confidence": 0.996,
+     "is_final": true
+    },
+    {
+     "text": " a",
+     "start_ms": 2760,
+     "end_ms": 2820,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " j",
+     "start_ms": 2940,
+     "end_ms": 3000,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "al",
+     "start_ms": 3060,
+     "end_ms": 3120,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ap",
+     "start_ms": 3120,
+     "end_ms": 3180,
+     "confidence": 0.731,
+     "is_final": true
+    },
+    {
+     "text": "eno",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.852,
+     "is_final": true
+    },
+    {
+     "text": " fire",
+     "start_ms": 3240,
+     "end_ms": 3240,
+     "confidence": 0.989,
+     "is_final": true
+    },
+    {
+     "text": ".",
+     "start_ms": 3240,
+     "end_ms": 3240,
+     "confidence": 0.949,
+     "is_final": true
+    },
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 5532,
+   "audioMs": 4920,
+   "tokens": [
+    {
+     "text": " Burg",
+     "start_ms": 3820,
+     "end_ms": 3880,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5959,
+   "audioMs": 5320,
+   "tokens": [
+    {
+     "text": " Burg",
+     "start_ms": 3820,
+     "end_ms": 3880,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "er,",
+     "start_ms": 4120,
+     "end_ms": 4180,
+     "confidence": 0.997,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 6499,
+   "audioMs": 5880,
+   "tokens": [
+    {
+     "text": " Burg",
+     "start_ms": 3820,
+     "end_ms": 3880,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "er,",
+     "start_ms": 4120,
+     "end_ms": 4180,
+     "confidence": 0.997,
+     "is_final": true
+    },
+    {
+     "text": " and",
+     "start_ms": 4780,
+     "end_ms": 4840,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": " a",
+     "start_ms": 5140,
+     "end_ms": 5200,
+     "confidence": 0.995,
+     "is_final": true
+    },
+    {
+     "text": " larg",
+     "start_ms": 5200,
+     "end_ms": 5200,
+     "confidence": 0.695,
+     "is_final": true
+    },
+    {
+     "text": "e.",
+     "start_ms": 5200,
+     "end_ms": 5200,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 7055,
+   "audioMs": 6440,
+   "tokens": [
+    {
+     "text": " I",
+     "start_ms": 5620,
+     "end_ms": 5640,
+     "confidence": 0.929,
+     "is_final": true
+    },
+    {
+     "text": "ced",
+     "start_ms": 5640,
+     "end_ms": 5640,
+     "confidence": 0.946,
+     "is_final": true
+    },
+    {
+     "text": " te",
+     "start_ms": 5700,
+     "end_ms": 5760,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "a.",
+     "start_ms": 5760,
+     "end_ms": 5760,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 8056,
+   "audioMs": 7440,
+   "tokens": []
+  },
+  {
+   "t": 9099,
+   "audioMs": 8480,
+   "tokens": []
+  },
+  {
+   "t": 9745,
+   "audioMs": 8920,
+   "tokens": [
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 9956,
+   "audioMs": 8920,
+   "tokens": []
+  }
+ ],
+ "id": "rec_2026-12-11T11-28-51-416Z"
+}

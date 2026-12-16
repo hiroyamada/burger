@@ -1,0 +1,1191 @@
+{
+ "category": "recorded",
+ "utterance": "Okay, the large diet cola a medium lemonade. And the small ice tea.",
+ "expected": [
+  {
+   "id": "diet_cola_l",
+   "qty": 1
+  },
+  {
+   "id": "lemonade_m",
+   "qty": 1
+  },
+  {
+   "id": "iced_tea_s",
+   "qty": 1
+  }
+ ],
+ "note": "",
+ "asr": "soniox",
+ "msgs": [
+  {
+   "t": 715,
+   "audioMs": 200,
+   "tokens": []
+  },
+  {
+   "t": 1721,
+   "audioMs": 1200,
+   "tokens": []
+  },
+  {
+   "t": 2322,
+   "audioMs": 1800,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2435,
+   "audioMs": 1920,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2708,
+   "audioMs": 2200,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2807,
+   "audioMs": 2280,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 2926,
+   "audioMs": 2400,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " Lar",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": "ge",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3083,
+   "audioMs": 2560,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " Lar",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": "ge",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " D",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.998,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3220,
+   "audioMs": 2720,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " Lar",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": "ge",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " D",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "iet",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3404,
+   "audioMs": 2880,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " Lar",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": "ge",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " D",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "iet",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " Col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 3642,
+   "audioMs": 3120,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " Lar",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": "ge",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " D",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "iet",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " Col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.692,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4806,
+   "audioMs": 4280,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " Lar",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": "ge",
+     "start_ms": 1320,
+     "end_ms": 1380,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " D",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": "iet",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": " Col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.692,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.862,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4843,
+   "audioMs": 4320,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": " di",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.963,
+     "is_final": false
+    },
+    {
+     "text": "et",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.684,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.617,
+     "is_final": false
+    },
+    {
+     "text": " med",
+     "start_ms": 3300,
+     "end_ms": 3360,
+     "confidence": 0.989,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 4981,
+   "audioMs": 4480,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": " di",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.963,
+     "is_final": false
+    },
+    {
+     "text": "et",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.684,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.617,
+     "is_final": false
+    },
+    {
+     "text": " med",
+     "start_ms": 3300,
+     "end_ms": 3360,
+     "confidence": 0.989,
+     "is_final": false
+    },
+    {
+     "text": "ium",
+     "start_ms": 3420,
+     "end_ms": 3480,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5202,
+   "audioMs": 4680,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": " di",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.963,
+     "is_final": false
+    },
+    {
+     "text": "et",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.684,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.617,
+     "is_final": false
+    },
+    {
+     "text": " med",
+     "start_ms": 3300,
+     "end_ms": 3360,
+     "confidence": 0.989,
+     "is_final": false
+    },
+    {
+     "text": "ium",
+     "start_ms": 3420,
+     "end_ms": 3480,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " l",
+     "start_ms": 3600,
+     "end_ms": 3660,
+     "confidence": 0.999,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5327,
+   "audioMs": 4800,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": " di",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.963,
+     "is_final": false
+    },
+    {
+     "text": "et",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.684,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.617,
+     "is_final": false
+    },
+    {
+     "text": " med",
+     "start_ms": 3300,
+     "end_ms": 3360,
+     "confidence": 0.989,
+     "is_final": false
+    },
+    {
+     "text": "ium",
+     "start_ms": 3420,
+     "end_ms": 3480,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " l",
+     "start_ms": 3600,
+     "end_ms": 3660,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "emon",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 1,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 5561,
+   "audioMs": 5040,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": false
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": false
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": false
+    },
+    {
+     "text": " di",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.963,
+     "is_final": false
+    },
+    {
+     "text": "et",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.993,
+     "is_final": false
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.684,
+     "is_final": false
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.617,
+     "is_final": false
+    },
+    {
+     "text": " med",
+     "start_ms": 3300,
+     "end_ms": 3360,
+     "confidence": 0.989,
+     "is_final": false
+    },
+    {
+     "text": "ium",
+     "start_ms": 3420,
+     "end_ms": 3480,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": " l",
+     "start_ms": 3600,
+     "end_ms": 3660,
+     "confidence": 0.999,
+     "is_final": false
+    },
+    {
+     "text": "emon",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 1,
+     "is_final": false
+    },
+    {
+     "text": "ade,",
+     "start_ms": 3960,
+     "end_ms": 4020,
+     "confidence": 0.405,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 6016,
+   "audioMs": 5520,
+   "tokens": [
+    {
+     "text": "Ok",
+     "start_ms": 780,
+     "end_ms": 840,
+     "confidence": 0.737,
+     "is_final": true
+    },
+    {
+     "text": "ay,",
+     "start_ms": 900,
+     "end_ms": 960,
+     "confidence": 0.998,
+     "is_final": true
+    },
+    {
+     "text": " the",
+     "start_ms": 1080,
+     "end_ms": 1140,
+     "confidence": 0.884,
+     "is_final": true
+    },
+    {
+     "text": " large",
+     "start_ms": 1200,
+     "end_ms": 1260,
+     "confidence": 0.497,
+     "is_final": true
+    },
+    {
+     "text": " di",
+     "start_ms": 1440,
+     "end_ms": 1500,
+     "confidence": 0.963,
+     "is_final": true
+    },
+    {
+     "text": "et",
+     "start_ms": 1560,
+     "end_ms": 1620,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " col",
+     "start_ms": 1800,
+     "end_ms": 1860,
+     "confidence": 0.993,
+     "is_final": true
+    },
+    {
+     "text": "a",
+     "start_ms": 2040,
+     "end_ms": 2100,
+     "confidence": 0.684,
+     "is_final": true
+    },
+    {
+     "text": " a",
+     "start_ms": 3180,
+     "end_ms": 3240,
+     "confidence": 0.617,
+     "is_final": true
+    },
+    {
+     "text": " med",
+     "start_ms": 3300,
+     "end_ms": 3360,
+     "confidence": 0.989,
+     "is_final": true
+    },
+    {
+     "text": "ium",
+     "start_ms": 3420,
+     "end_ms": 3480,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " l",
+     "start_ms": 3600,
+     "end_ms": 3660,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": "emon",
+     "start_ms": 3720,
+     "end_ms": 3780,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "ad",
+     "start_ms": 3960,
+     "end_ms": 4020,
+     "confidence": 0.358,
+     "is_final": true
+    },
+    {
+     "text": "e.",
+     "start_ms": 4860,
+     "end_ms": 4920,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 6897,
+   "audioMs": 6400,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 5280,
+     "end_ms": 5340,
+     "confidence": 0.997,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 6967,
+   "audioMs": 6440,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 5280,
+     "end_ms": 5340,
+     "confidence": 0.997,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 5360,
+     "end_ms": 5420,
+     "confidence": 0.979,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 7091,
+   "audioMs": 6560,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 5280,
+     "end_ms": 5340,
+     "confidence": 0.997,
+     "is_final": false
+    },
+    {
+     "text": " the",
+     "start_ms": 5360,
+     "end_ms": 5420,
+     "confidence": 0.979,
+     "is_final": false
+    },
+    {
+     "text": " small",
+     "start_ms": 5540,
+     "end_ms": 5600,
+     "confidence": 0.946,
+     "is_final": false
+    }
+   ]
+  },
+  {
+   "t": 7282,
+   "audioMs": 6760,
+   "tokens": [
+    {
+     "text": " And",
+     "start_ms": 5280,
+     "end_ms": 5340,
+     "confidence": 0.997,
+     "is_final": true
+    },
+    {
+     "text": " the",
+     "start_ms": 5360,
+     "end_ms": 5420,
+     "confidence": 0.979,
+     "is_final": true
+    },
+    {
+     "text": " small",
+     "start_ms": 5540,
+     "end_ms": 5600,
+     "confidence": 0.946,
+     "is_final": true
+    },
+    {
+     "text": " ",
+     "start_ms": 5780,
+     "end_ms": 5840,
+     "confidence": 0.673,
+     "is_final": true
+    },
+    {
+     "text": "ice",
+     "start_ms": 5900,
+     "end_ms": 5960,
+     "confidence": 0.999,
+     "is_final": true
+    },
+    {
+     "text": " te",
+     "start_ms": 6020,
+     "end_ms": 6080,
+     "confidence": 1,
+     "is_final": true
+    },
+    {
+     "text": "a.",
+     "start_ms": 6080,
+     "end_ms": 6080,
+     "confidence": 0.958,
+     "is_final": true
+    },
+    {
+     "text": "<end>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 1,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 8330,
+   "audioMs": 7800,
+   "tokens": []
+  },
+  {
+   "t": 9066,
+   "audioMs": 8400,
+   "tokens": [
+    {
+     "text": "<fin>",
+     "start_ms": 0,
+     "end_ms": 0,
+     "confidence": 0,
+     "is_final": true
+    }
+   ]
+  },
+  {
+   "t": 9240,
+   "audioMs": 8400,
+   "tokens": []
+  }
+ ],
+ "id": "rec_2026-12-11T11-30-46-057Z"
+}

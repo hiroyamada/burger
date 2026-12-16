@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍔 Drive-Thru Order</title>
+<style>
+  :root { --bg:#16120f; --panel:#201a16; --fg:#f6efe6; --muted:#928779; --accent:#ff7a1a; --red:#e5484d; --ok:#5fd38d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding:12px 24px; background:#0e0b09; position:sticky; top:0; z-index:20; }
+  header h1 { font-size:22px; margin:0 auto 0 0; letter-spacing:.02em; }
+  header h1 small { font-size:13px; color:var(--muted); font-weight:400; margin-left:8px; }
+  #dev { display:none; align-items:center; flex-wrap:wrap; gap:8px 14px; flex-basis:100%; }
+  body.debug #dev { display:flex; }
+  #dev input[type=text] { width:200px; background:#1b1715; color:inherit; border:1px solid #444; border-radius:6px; padding:4px 8px; }
+  #dev button { font-size:14px; padding:4px 12px; }
+  button { font:inherit; font-size:18px; padding:9px 20px; border-radius:10px; border:0; background:#3a312b; color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--accent); color:#1a0e04; font-weight:700; }
+  button:disabled { opacity:.4; }
+  #menuBtn[aria-pressed=true], #logBtn[aria-pressed=true] { background:#5a4a3a; box-shadow:inset 0 0 0 2px var(--accent); }
+  select { font:inherit; font-size:16px; background:#2a231f; color:var(--fg); border:1px solid #4a3f37; border-radius:8px; padding:8px 10px; }
+  .appr { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:14px; }
+  #apprDesc { max-width:360px; font-size:12px; line-height:1.3; }
+  .rec { width:20px; height:20px; border-radius:50%; background:#444; }
+  .rec.on { background:var(--red); animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  .badge { font-size:13px; padding:4px 10px; border-radius:6px; background:#3a312b; color:var(--muted); }
+  .badge.mock { background:#7a2530; color:#fff; }
+  a.link { color:var(--accent); font-size:14px; text-decoration:none; }
+  main { flex:1; display:grid; grid-template-columns: 1fr 1fr; gap:20px; padding:18px 24px; min-height:0; }
+  main.menu-open { grid-template-columns: 1.1fr 1.1fr .9fr; }
+  section { background:var(--panel); border-radius:16px; padding:18px 26px; overflow:auto; min-height:0; }
+  section h2 { margin:0 0 12px; font-size:16px; color:var(--muted); font-weight:500; display:flex; justify-content:space-between; text-transform:uppercase; letter-spacing:.08em; }
+  #menuSec[hidden] { display:none; }
+  #menuList h3 { margin:14px 0 6px; font-size:15px; color:var(--accent); font-weight:600; }
+  #menuList h3:first-child { margin-top:0; }
+  #menuList ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+  #menuList li { font-size:15px; padding:4px 10px; border-radius:8px; background:#2a231f; color:#cfc5ba; display:flex; justify-content:space-between; gap:12px; }
+  #menuList li .pr { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #menuList li.incart { background:var(--accent); color:#1a0e04; font-weight:700; } #menuList li.incart .pr { color:#3a1c05; }
+  #transcript { font-size:38px; line-height:1.4; }
+  main.menu-open #transcript { font-size:30px; }
+  #transcript .final { color:var(--fg); } #transcript .interim { color:#8d8379; }
+  #orders { list-style:none; margin:0; padding:0; }
+  #orders li { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:30px; padding:7px 0; border-bottom:1px solid #2e2722; }
+  #orders li .name { flex:1; }
+  #orders li .qty { color:var(--accent); font-weight:700; min-width:2.2em; text-align:right; }
+  #orders li .line { color:var(--muted); font-size:22px; min-width:3.8em; text-align:right; font-variant-numeric:tabular-nums; }
+  #orders li.dim { opacity:.45; }
+  #orders li.enter { animation:slidein .2s ease-out; }
+  #orders li.bump .qty { animation:bump .6s ease-out; }
+  #orders li.leaving { text-decoration:line-through; color:var(--muted); animation:fadeout .5s .35s forwards; }
+  @keyframes slidein { from { transform:translateX(60px); opacity:0; } to { transform:none; opacity:1; } }
+  @keyframes bump { 0% { background:#ff7a1a66; } 100% { background:transparent; } }
+  @keyframes fadeout { to { opacity:0; height:0; padding:0; } }
+  #totalRow { display:flex; justify-content:space-between; font-size:34px; font-weight:700; padding-top:14px; margin-top:6px; border-top:2px solid #3a312b; font-variant-numeric:tabular-nums; }
+  #totalRow.empty { color:var(--muted); font-weight:400; }
+  #count { font-size:14px; color:var(--muted); text-transform:none; letter-spacing:0; }
+  #debug { background:#0e0b09; padding:10px 24px; font-size:13px; font-family:ui-monospace,monospace; color:#b8aea4; max-height:32vh; overflow:auto; display:none; }
+  #debug.show { display:block; }
+  #debug table { border-collapse:collapse; margin-top:6px; } #debug td, #debug th { padding:1px 10px; text-align:left; }
+  label.opt { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+  #msg { color:#ffb4b4; font-size:15px; }
+  #privacy { padding:8px 24px 14px; font-size:12px; color:var(--muted); } #privacy[hidden] { display:none; }
+  #logPanel { flex:none; height:40vh; min-height:160px; background:#0e0b09; border-top:2px solid #3a312b; display:flex; flex-direction:column; font-size:13px; }
+  #logPanel[hidden] { display:none; }
+  #logGrip { height:8px; cursor:ns-resize; background:#2a231f; flex:none; } #logGrip:hover { background:var(--accent); }
+  #logBar { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:6px 14px; flex:none; }
+  #logBar .tab { font-size:14px; padding:4px 14px; border-radius:999px; } #logBar .tab[aria-pressed=true] { background:var(--accent); color:#1a0e04; font-weight:700; }
+  #logBar button.sm { font-size:13px; padding:4px 12px; }
+  #logBar select { font-size:13px; padding:4px 6px; }
+  #tcBox { padding:4px 14px 8px; font-size:13px; flex:none; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; background:#17120f; } #tcBox[hidden] { display:none; } #tcRows { display:flex; flex-wrap:wrap; gap:6px; } .tcRow { display:inline-flex; gap:3px; } .tcRow select, .tcRow input { font-size:13px; padding:2px 4px; background:#2a231f; color:var(--fg); border:1px solid #4a3f37; border-radius:6px; } .tcRow input { width:3.2em; }
+  #logStats { padding:0 14px 6px; color:#b8aea4; font-family:ui-monospace,monospace; font-size:12px; flex:none; }
+  #logBody { flex:1; min-height:0; overflow:hidden; display:flex; }
+  #tlScroll { flex:1; overflow:auto; position:relative; } #tlInner { position:relative; height:250px; }
+  .tlc { position:absolute; white-space:nowrap; overflow:hidden; border-radius:4px; font-size:12px; line-height:18px; padding:0 4px; }
+  .tlw { background:#3a312b; color:var(--fg); height:20px; top:80px; border:1px solid #5a4a3a; } .tlw.approx { border-style:dashed; }
+  .tli { background:#1d1815; color:#8d8379; height:18px; border:1px dashed #3a312b; } .tli .rm { color:#ff6b6b; text-decoration:line-through; } .tli .ad { color:#d9cfc4; }
+  .tlp { height:6px; top:106px; background:#3a312b; border-radius:3px; } .tlp.long { background:#ffb020; } .tlpl { top:114px; color:#ffb020; font-size:11px; padding:0; }
+  .tlm { height:16px; font-size:11px; line-height:16px; padding:0 0 0 12px; background:none; overflow:hidden; max-width:150px; }
+  .tlm::before { content:""; position:absolute; left:0; top:4px; width:8px; height:8px; border-radius:50%; background:var(--c); }
+  .tlm.hollow::before { background:none; border:2px solid var(--c); box-sizing:border-box; }
+  .tlm { color:var(--c); }
+  .tltick { position:absolute; top:130px; border-left:1px solid #3a312b; height:6px; font-size:10px; color:#6a6058; padding-left:2px; line-height:20px; }
+  .tlgrid { position:absolute; top:0; bottom:0; border-left:1px solid #1d1815; }
+  #tlLegend { display:flex; flex-wrap:wrap; gap:4px 14px; padding:2px 14px; font-size:11px; flex:none; }
+  #tlLegend span::before { content:"● "; color:var(--c); }
+  #evWrap, #rawWrap { flex:1; overflow:auto; padding:0 14px 10px; } #rawWrap textarea { width:100%; height:calc(100% - 4px); background:#14100e; color:#b8aea4; border:1px solid #3a312b; font:12px ui-monospace,monospace; }
+  #evTable { border-collapse:collapse; font-family:ui-monospace,monospace; font-size:12px; width:100%; } #evTable td, #evTable th { padding:2px 8px; text-align:left; vertical-align:top; border-bottom:1px solid #1d1815; }
+  #evTable td.d { color:#8c8178; word-break:break-all; }
+  @media (max-width:899px) { #logPanel { height:55vh; } }
+  @media (max-width:899px) {
+    body { height:auto; min-height:100vh; display:block; }
+    header { padding:10px 14px; gap:8px 10px; } header h1 { font-size:18px; flex-basis:100%; margin:0; }
+    button { font-size:15px; padding:8px 12px; } .rec { width:16px; height:16px; }
+    main, main.menu-open { display:flex; flex-direction:column; padding:12px 14px; gap:12px; }
+    section { padding:14px 16px; overflow:visible; }
+    #transcript, main.menu-open #transcript { font-size:26px; } #orders li { font-size:24px; } #orders li .line { font-size:18px; } #totalRow { font-size:26px; }
+    #msg { flex-basis:100%; order:5; } #apprDesc { max-width:none; flex-basis:100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍔 Drive-Thru Order <small id="brand"></small></h1>
+  <span id="msg"></span>
+  <span class="rec" id="rec"></span>
+  <button id="mic" class="primary">Start mic</button>
+  <button id="reset">Reset</button>
+  <button id="menuBtn" aria-pressed="false">Menu</button>
+  <button id="logBtn" aria-pressed="false">Log</button>
+  <label class="appr">Approach <select id="approach"></select></label>
+  <span id="apprDesc"></span>
+  <a class="link" href="/eval.html">Eval results</a>
+  <div id="dev">
+    <span id="modeBadge" class="badge"></span>
+    <label class="opt">ASR <select id="asr"><option value="chrome">Chrome</option><option value="soniox">Soniox</option></select></label>
+    <span id="sxStatus" class="badge" style="display:none"></span>
+    <label class="opt"><input type="checkbox" id="dimOpt" checked> Dim low probability</label>
+    <label class="opt"><input type="checkbox" id="dbgOpt"> Debug</label>
+    <label class="opt"><input type="checkbox" id="provOpt" checked> Provisional</label>
+    <span id="quota" class="badge"></span>
+    <input id="note" type="text" placeholder="Note (expected order, etc.)">
+  </div>
+</header>
+<div id="doneOverlay" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,30,15,.92);flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:26px">
+  <div style="width:130px;height:130px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+  <div style="font-size:32px;font-weight:700">Order received</div>
+  <ul id="doneList" style="list-style:none;padding:0;margin:0;text-align:center;line-height:1.6"></ul>
+  <div id="doneTotal" style="font-size:30px;font-weight:700"></div>
+</div>
+<main>
+  <section id="orderSec"><h2>Your order <span id="count"></span></h2><ul id="orders"></ul><div id="totalRow" class="empty"><span>Total</span><span id="total">$0.00</span></div></section>
+  <section id="heardSec"><h2>Transcript</h2><div id="transcript"><span class="final"></span><span class="interim"></span></div></section>
+  <section id="menuSec" hidden><h2>Menu</h2><div id="menuList"></div></section>
+</main>
+<footer id="privacy" hidden>Audio goes to Soniox (or Google), text goes to TypeSafe via OpenRouter. Logs are not saved.</footer>
+<div id="logPanel" hidden>
+  <div id="logGrip" title="Drag to resize"></div>
+  <div id="logBar">
+    <button class="tab" data-tab="timeline" aria-pressed="true">Speech timeline</button>
+    <button class="tab" data-tab="events" aria-pressed="false">Events</button>
+    <button class="tab" data-tab="raw" aria-pressed="false">Raw JSON</button>
+    <label class="opt">Session <select id="logSession"><option value="">Live (this page)</option></select></label>
+    <label class="opt" id="followLbl"><input type="checkbox" id="follow" checked> Follow live</label>
+    <label class="opt" id="evFilterLbl" hidden>Kind <select id="evFilter"></select></label>
+    <button class="sm" id="copyLog">Copy log</button>
+    <button class="sm" id="dlLog">Download .json</button>
+    <button class="sm" id="saveCase" title="Save this utterance as a recorded test case (needs a Soniox session)">Save as test case</button>
+  </div>
+  <div id="tcBox" hidden>
+    <b>Expected order</b> (prefilled from the current order; correct it):
+    <span id="tcRows"></span>
+    <button class="sm" id="tcAdd">+ item</button>
+    <input id="tcNote" type="text" placeholder="Note (what was said / what went wrong)" style="width:260px">
+    <button class="sm" id="tcSave">Save</button> <button class="sm" id="tcCancel">Cancel</button> <span id="tcMsg"></span>
+  </div>
+  <div id="logStats"></div>
+  <div id="logBody">
+    <div id="tlWrap" style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div id="tlLegend"></div>
+      <div id="tlScroll"><div id="tlInner"></div></div>
+    </div>
+    <div id="evWrap" hidden><table id="evTable"></table></div>
+    <div id="rawWrap" hidden><textarea id="rawText" readonly></textarea></div>
+  </div>
+</div>
+<div id="debug">
+  <div id="dbgStats"></div>
+  <div id="saveNote"></div>
+  <table id="dbgTable"></table>
+</div>
+
+<script type="module">
+import { Stabilizer, RequestScheduler } from "/pipeline.js";
+import { MinimumStateEngine } from "/minimum_state.js";
+import { LeanStateEngine } from "/lean_state.js";
+import { isOrderDone } from "/words.js";
+import { buildTimeline, timelineStats, statsLine } from "/timeline.js";
+import { SonioxState, SonioxClient, buildStartConfig, pctile } from "/soniox.js";
+
+const $ = (id) => document.getElementById(id);
+const { config: CFG, mock, model, endpoint, estimator: DEFAULT_EST, estimators: ESTS, brand, menu: MENU, soniox: SX, limits: LIM } = await (await fetch("/api/config")).json();
+const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
+document.body.classList.toggle("debug", DEBUG);
+$("modeBadge").textContent = mock ? "MOCK (fake Jev, wiring check only)" : `${model} @ ${endpoint}`;
+if (mock) $("modeBadge").classList.add("mock");
+$("brand").textContent = brand ? `· ${brand}` : "";
+$("count").textContent = `${MENU.length} menu items`;
+
+const isSeg = () => EST === "lean_state" || EST === "questions_lean_state"; // the two approaches that run on LeanStateEngine, one ASR segment at a time
+const names = new Map(MENU.map((m) => [m.id, m.name]));
+const prices = new Map(MENU.map((m) => [m.id, m.price]));
+const money = (x) => "$" + x.toFixed(2);
+
+// ---------- approach (persisted, switching resets the order) ----------
+const LS_KEY = "drivethru.approach";
+let EST = localStorage.getItem(LS_KEY);
+if (!ESTS.some((e) => e.id === EST)) EST = DEFAULT_EST;
+for (const e of ESTS) { const o = document.createElement("option"); o.value = e.id; o.textContent = e.label; $("approach").appendChild(o); }
+const showApproach = () => { $("approach").value = EST; $("apprDesc").textContent = ESTS.find((e) => e.id === EST).desc; };
+showApproach();
+
+const stab = new Stabilizer(CFG), sched = new RequestScheduler(CFG);
+let finalText = "", interimText = "", recording = false, wantRestart = false;
+let asrMode = "chrome", sx = null, sxStatus = "idle", sxDetail = "";
+const sstate = new SonioxState();
+let epoch = 0; // bumped on every reset: late responses from an older epoch are ignored
+let wakeTimer = null, settleTimer = null;
+const stats = { requests: 0, latency: 0, tokens: 0, cost: 0, lastItems: [] };
+const rendered = new Map();
+const fullText = () => finalText + interimText;
+const rowOrder = new Map(), lastAnswer = { last: null };
+const addCost = (u) => { stats.tokens += u?.input_tokens ?? 0; stats.cost += u?.cost ?? ((u?.input_tokens ?? 0) * CFG.PRICE_PER_M_INPUT_USD) / 1e6; };
+
+// ---------- naive / questions_decomp: re-estimate the whole utterance whenever the transcript changes ----------
+function schedule() {
+  clearTimeout(wakeTimer);
+  const r = sched.poll(performance.now());
+  if (r) { fire(r); schedule(); return; }
+  const w = sched.nextWake();
+  if (w != null) wakeTimer = setTimeout(schedule, Math.max(0, w - performance.now()));
+}
+async function fire({ seq, text }) {
+  const t0 = performance.now(), ep = epoch;
+  logSeg({ kind: "send", spec: false, id: seq, text });
+  try {
+    const res = await fetch("/api/estimate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ transcript: text, estimator: EST }) });
+    const data = await res.json();
+    if (ep !== epoch) return;
+    if (res.status === 429 && onLimit(data.error)) return;
+    if (!res.ok) throw new Error(data.error || res.status);
+    stats.requests++; stats.latency = Math.round(performance.now() - t0); addCost(data.usage);
+    logSeg({ kind: "answer", id: seq, text, latencyMs: stats.latency, items: (data.items ?? []).filter((i) => i.positive).map((i) => `${i.qty} ${i.name}`) });
+    if (sched.complete(seq)) { $("msg").textContent = ""; stats.lastItems = data.items ?? []; stab.apply(stats.lastItems); renderWhole(); logCommitMap(new Map(stab.list().map((d) => [d.id, d.qty])), text); }
+  } catch (e) {
+    if (ep !== epoch) return;
+    sched.complete(seq); $("msg").textContent = "Estimate error: " + e.message;
+  }
+  renderDebug(); schedule(); armSettle();
+}
+const decorate = (list) => list.map((d) => ({ ...d, name: d.name ?? names.get(d.id) ?? d.id }));
+function renderWhole() { renderList(decorate(stab.list())); }
+function armSettle() { // when speech stops, re-send the same state once so items waiting for a second consistent answer get confirmed
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => { if (stab.hasPending && sched.inflight === 0 && fullText().trim()) { sched.offerForce(fullText()); schedule(); } }, CFG.SETTLE_MS);
+}
+
+// ---------- minimum_state: tail fragment -> one operation ----------
+const engine = new MinimumStateEngine(CFG, (req) => fireOp(req));
+let minimumStateTimer = null;
+function minimumStatePump() {
+  clearTimeout(minimumStateTimer); engine.tick(performance.now()); renderMinimumState();
+  const w = engine.nextWake(); if (w != null) minimumStateTimer = setTimeout(minimumStatePump, Math.max(0, w - performance.now()));
+}
+async function fireOp(req) {
+  const t0 = performance.now(), ep = epoch;
+  logSeg({ kind: "send", spec: req.kind === "word", id: req.id, text: req.text });
+  try {
+    const res = await fetch("/api/op", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tail: req.text }) });
+    const d = await res.json();
+    if (ep !== epoch) return;
+    if (res.status === 429 && onLimit(d.error)) return;
+    if (!res.ok) { engine.onError(req.id, { status: res.status, retryAfterMs: d.retryAfterMs }, performance.now()); throw new Error(d.error || res.status); }
+    stats.requests++; stats.latency = Math.round(performance.now() - t0); addCost(d.usage);
+    lastAnswer.last = { tail: req.text, kind: req.kind, op: d.op, item: d.item, qty: d.qty, from: d.from, complete: d.complete };
+    logSeg({ kind: "answer", id: req.id, text: req.text, latencyMs: stats.latency, op: d.op, item: d.item, qty: d.qty, complete: d.complete });
+    engine.onResponse(req.id, { complete: d.complete, op: d.op, item: d.item, qty: d.qty, from: d.from }, performance.now());
+    logCommitMap(new Map(engine.cart), req.text);
+    $("msg").textContent = "";
+  } catch (e) {
+    if (ep !== epoch) return;
+    if (!String(e.message).includes("rate")) engine.onError(req.id, {}, performance.now());
+    $("msg").textContent = "Estimate error: " + e.message;
+  }
+  minimumStatePump(); renderDebug();
+}
+function renderMinimumState() {
+  const list = [];
+  for (const [id, qty] of engine.cart) { if (!rowOrder.has(id)) rowOrder.set(id, rowOrder.size); list.push({ id, name: names.get(id) ?? id, qty, prob: 1, order: rowOrder.get(id) }); }
+  renderList(list.sort((a, b) => a.order - b.order)); renderTranscript();
+}
+
+// ---------- lean_state / questions_lean_state: current order + the open utterance, sent per ASR segment ----------
+const seng = new LeanStateEngine(CFG, (req) => fireSegment(req)); // the estimator (lean_state or questions_lean_state) is chosen per request
+const segLog = [];
+const prevCommit = { m: new Map() };
+function logCommitMap(m, text) { // naive / questions_decomp / minimum_state: log a commit whenever the shown order changes
+  const diff = diffOrder(prevCommit.m, m); prevCommit.m = new Map(m);
+  if (diff !== "no change") logSeg({ kind: "commit", text, diff });
+}
+const stamp = () => new Date().toISOString().slice(11, 23);
+const logSeg = (o) => { segLog.push({ at: stamp(), ms: Math.round(performance.now()), ...o }); };
+let seenEvents = 0, prevShown = new Map();
+function diffOrder(a, b) {
+  const out = [];
+  for (const [id, q] of b) if (a.get(id) !== q) out.push(a.has(id) ? `${names.get(id) ?? id} ${a.get(id)}→${q}` : `+${names.get(id) ?? id} x${q}`);
+  for (const [id] of a) if (!b.has(id)) out.push(`-${names.get(id) ?? id}`);
+  return out.join(" / ") || "no change";
+}
+function syncCommits() {
+  while (seenEvents < seng.events.length) {
+    const ev = seng.events[seenEvents++];
+    logSeg({ kind: "commit", text: ev.text, viaSpec: ev.viaSpec, finalToCommitMs: Math.round(performance.now() - ev.finalAt), diff: diffOrder(prevShown, ev.cart) });
+    prevShown = new Map(ev.cart);
+    if (isOrderDone(ev.text)) setTimeout(finishOrder, 0);
+  }
+}
+async function fireSegment(req) {
+  const t0 = performance.now(), ep = epoch;
+  logSeg({ kind: "send", spec: req.spec, id: req.id, text: req.text, cart: req.cart, processed: req.processed });
+  try {
+    const res = await fetch("/api/segment", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: req.cart, processed: req.processed, text: req.text, spec: req.spec, variant: EST }) });
+    const d = await res.json();
+    if (ep !== epoch) return;
+    if (res.status === 429 && onLimit(d.error)) return;
+    if (!res.ok) throw new Error(d.error || res.status);
+    stats.requests++; stats.latency = Math.round(performance.now() - t0); addCost(d.usage);
+    lastAnswer.last = { text: req.text, ans: d.ans };
+    logSeg({ kind: "answer", spec: req.spec, id: req.id, text: req.text, latencyMs: stats.latency, ans: d.ans });
+    seng.onResponse(req.id, d.ans, performance.now());
+    syncCommits(); armTick(); $("msg").textContent = "";
+  } catch (e) {
+    if (ep !== epoch) return;
+    $("msg").textContent = "Estimate error: " + e.message;
+    logSeg({ kind: "error", id: req.id, spec: req.spec, message: String(e.message) });
+    seng.onError(req.id, performance.now()); syncCommits();
+  }
+  renderSegOrder(); renderDebug();
+}
+function renderSegOrder() {
+  const prov = $("provOpt").checked ? seng.provisional : null; // provisional: latest speculative result, shown dimmed
+  const src = prov ?? seng.cart, list = [];
+  for (const [id, qty] of src) {
+    if (!rowOrder.has(id)) rowOrder.set(id, rowOrder.size);
+    list.push({ id, name: names.get(id) ?? id, qty, prob: 1, prov: !!prov && seng.cart.get(id) !== qty, order: rowOrder.get(id) });
+  }
+  renderList(list.sort((a, b) => a.order - b.order)); renderTranscript();
+}
+let tickTimer = null;
+function armTick() {
+  clearTimeout(tickTimer);
+  const w = seng.nextWake();
+  if (w != null) tickTimer = setTimeout(() => { seng.tick(performance.now()); syncCommits(); renderSegOrder(); renderDebug(); armTick(); }, Math.max(0, w - performance.now()));
+}
+$("provOpt").onchange = () => isSeg() && renderSegOrder();
+
+// ---------- session log (auto-saved on start / reset / order / unload; disabled in public mode) ----------
+let savedLen = 0;
+const hasContent = () => segLog.length > savedLen && segLog.some((x) => x.kind === "commit" || x.kind === "final");
+function saveSession(reason, beacon = false) {
+  if (!hasContent()) return;
+  const body = JSON.stringify({ exportedAt: new Date().toISOString(), reason, asr: asrMode, note: $("note").value, model, estimator: EST, cart: [...seng.cart], processed: seng.processed, log: segLog.slice() });
+  savedLen = segLog.length; $("note").value = "";
+  if (beacon) { try { navigator.sendBeacon("/api/session-log", new Blob([body], { type: "text/plain" })); } catch {} return; }
+  fetch("/api/session-log", { method: "POST", headers: { "content-type": "application/json" }, body }).catch((e) => { $("saveNote").textContent = "Log save failed: " + e.message; });
+}
+addEventListener("pagehide", () => saveSession("unload", true));
+
+// ---------- the order is done ("that's it", "that'll be all") ----------
+const currentOrder = () => (isSeg() ? seng.cart : EST === "minimum_state" ? engine.cart : new Map(stab.list().map((d) => [d.id, d.qty])));
+let orderDoneBusy = false, ignoreSx = false, doneTimer = null;
+let lastFinished = null; // snapshot of the last finished order ("that's all") so Save as test case still works after the log is cleared
+function stopMic() {
+  if (!recording) return;
+  wantRestart = false; clearTimeout(sxFinTimer);
+  if (asrMode === "soniox") { ignoreSx = true; try { sx?.stop(); } catch {} stopAudioRec(); }
+  else { recGen++; try { rec?.abort(); } catch {} rec = null; }
+  setRecording(false);
+}
+function finishOrder() {
+  if (orderDoneBusy) return;
+  if (isSeg() && (seng.pending || seng.queue.length)) { setTimeout(finishOrder, 100); return; }
+  if (!isSeg() && EST !== "minimum_state" && (sched.inflight || stab.hasPending)) { setTimeout(finishOrder, 150); return; }
+  orderDoneBusy = true;
+  const items = [...currentOrder()].map(([id, qty]) => ({ id, name: names.get(id) ?? id, qty, price: prices.get(id) ?? 0 }));
+  const transcript = finalText + interimText || seng.processed;
+  if (items.length) {
+    saveSession("order");
+    fetch("/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: items, transcript, asr: asrMode }) })
+      .then(async (r) => { if (r.status === 429) { onLimit((await r.json().catch(() => ({}))).error); return; } if (!r.ok) throw new Error("HTTP " + r.status); })
+      .catch((e) => { $("saveNote").textContent = "Order submit failed: " + e.message; });
+  }
+  // snapshot for "Save as test case" before the log is wiped; chunks is the live array (late dataavailable events after stop still land in it)
+  lastFinished = segLog.some((e) => e.kind === "smsg") ? { log: segLog.slice(), cart: [...currentOrder()], text: (finalText + interimText) || seng.processed, chunks: achunks } : null;
+  stopMic(); segLog.length = 0; savedLen = 0; resetAll();
+  if (items.length) {
+    $("doneList").replaceChildren(...items.map((i) => { const li = document.createElement("li"); li.textContent = `${i.qty} x ${i.name}`; return li; }));
+    $("doneTotal").textContent = money(items.reduce((s, i) => s + i.qty * i.price, 0));
+    $("doneOverlay").style.display = "flex";
+    setTimeout(() => { $("doneOverlay").style.display = "none"; orderDoneBusy = false; }, 3000);
+  } else orderDoneBusy = false;
+}
+// naive / minimum_state / questions_decomp: look for a done phrase in the transcript, then wait for the requests to settle
+function checkDoneOther() {
+  if (isSeg() || orderDoneBusy || !isOrderDone(fullText())) return;
+  clearTimeout(doneTimer);
+  doneTimer = setTimeout(() => { if (EST === "minimum_state") engine.finish(performance.now()), minimumStatePump(); finishOrder(); }, 1200);
+}
+
+// ---------- rendering ----------
+function renderList(list) {
+  const ids = new Set(list.map((d) => d.id)), ul = $("orders");
+  for (const [id, r] of rendered) {
+    if (!ids.has(id) && !r.li.classList.contains("leaving")) {
+      r.li.classList.add("leaving"); r.li.addEventListener("animationend", (e) => { if (e.animationName === "fadeout") r.li.remove(); });
+      rendered.delete(id);
+    }
+  }
+  let total = 0, n = 0;
+  for (const d of list) {
+    let r = rendered.get(d.id);
+    if (!r) {
+      const li = document.createElement("li"); li.className = "enter";
+      li.innerHTML = `<span class="name"></span><span class="qty"></span><span class="line"></span>`;
+      li.querySelector(".name").textContent = d.name; ul.appendChild(li); r = { li, qty: null }; rendered.set(d.id, r);
+    }
+    const q = r.li.querySelector(".qty");
+    if (r.qty !== d.qty) {
+      q.textContent = `x${d.qty}`;
+      if (r.qty !== null) { r.li.classList.remove("bump"); void r.li.offsetWidth; r.li.classList.add("bump"); }
+      r.qty = d.qty;
+    }
+    const price = (prices.get(d.id) ?? 0) * d.qty;
+    r.li.querySelector(".line").textContent = money(price);
+    r.li.classList.toggle("dim", !!d.prov || ($("dimOpt").checked && (d.prob ?? 1) < CFG.DIM_BELOW));
+    if (!d.prov) { total += price; n += d.qty; } else { total += price; n += d.qty; }
+  }
+  $("total").textContent = money(total); $("totalRow").classList.toggle("empty", !list.length);
+  if (!$("menuSec").hidden) renderMenu(list);
+}
+function renderTranscript() {
+  const el = $("transcript");
+  if (isSeg()) { // processed text (already applied) is grey and underlined
+    const full = finalText + interimText, n = Math.min(seng.processed.length, full.length);
+    const grey = (t) => { const e = document.createElement("span"); e.style.cssText = "color:#999;text-decoration:underline"; e.textContent = t; return e; };
+    const fin = finalText.length, nodes = [];
+    if (n <= fin) { nodes.push(grey(finalText.slice(0, n)), document.createTextNode(finalText.slice(n))); el.querySelector(".interim").replaceChildren(document.createTextNode(interimText)); }
+    else { nodes.push(grey(finalText)); el.querySelector(".interim").replaceChildren(grey(interimText.slice(0, n - fin)), document.createTextNode(interimText.slice(n - fin))); }
+    el.querySelector(".final").replaceChildren(...nodes);
+    return;
+  }
+  if (EST === "minimum_state" && $("dbgOpt").checked) {
+    const t = fullText(), c = Math.min(engine.committed, t.length);
+    const done = document.createElement("span"); done.style.textDecoration = "underline"; done.textContent = t.slice(0, c);
+    const rest = document.createElement("span"); rest.textContent = "▏" + t.slice(c);
+    el.querySelector(".final").replaceChildren(done, rest); el.querySelector(".interim").textContent = "";
+    return;
+  }
+  el.querySelector(".final").textContent = finalText; el.querySelector(".interim").textContent = interimText;
+}
+function sxLine() {
+  if (asrMode !== "soniox") return "";
+  const l = sstate.lat.map((x) => x.latencyMs);
+  return `[Soniox ${sxStatus}${sxDetail ? " " + sxDetail : ""}] final tokens ${l.length} | finalisation delay p50 ${l.length ? Math.round(pctile(l, 0.5)) : "-"}ms p90 ${l.length ? Math.round(pctile(l, 0.9)) : "-"}ms | `;
+}
+function renderDebug() {
+  if (!$("dbgOpt").checked) return;
+  const base = `last latency ${stats.latency}ms | requests ${stats.requests} | input tokens ${stats.tokens} | $${stats.cost.toFixed(5)} | ${mock ? "MOCK" : model}`;
+  if (isSeg()) {
+    const l = lastAnswer.last;
+    $("dbgStats").textContent = sxLine() + `[${EST}] processed ${seng.processed.length}/${finalText.length} chars | waiting ${seng.queue.length + (seng.pending ? 1 : 0)} | ` + base;
+    const rows = segLog.filter((x) => x.kind === "commit").slice(-12).reverse();
+    $("dbgTable").innerHTML = "<tr><th>time</th><th>segment</th><th>path</th><th>final→applied</th><th>order diff</th></tr>" +
+      rows.map((x) => `<tr><td>${x.at}</td><td>"${x.text}"</td><td>${x.viaSpec ? "speculative" : "normal"}</td><td>${x.finalToCommitMs}ms</td><td>${x.diff}</td></tr>`).join("") +
+      "<tr><th>last answer</th><td colspan=4>" + (l ? `"${l.text}" ${JSON.stringify(l.ans.totals)}${l.ans.unfinished ? " (unfinished)" : ""}` : "-") + "</td></tr>";
+    return;
+  }
+  if (EST === "minimum_state") {
+    const l = lastAnswer.last, lo = engine.lastOp;
+    $("dbgStats").textContent = sxLine() + `[minimum_state] committed ${engine.committed}/${fullText().length} | in-flight ${engine.inflight} | ` + base;
+    $("dbgTable").innerHTML = "<tr><th>last answer</th><td>" + (l ? `[${l.kind}] "${l.tail}" → ${l.op} ${names.get(l.item) ?? l.item ?? "-"} x${l.qty ?? "-"}${l.from ? " from " + (names.get(l.from) ?? l.from) : ""} complete=${(+l.complete).toFixed(2)}` : "-") +
+      "</td></tr><tr><th>last applied</th><td>" + (lo ? `${lo.op} ${names.get(lo.item) ?? lo.item ?? "-"} x${lo.qty ?? "-"}` : "-") + "</td></tr>";
+    renderTranscript(); return;
+  }
+  $("dbgStats").textContent = sxLine() + `[${EST}] ` + base;
+  const rows = stats.lastItems.filter((i) => i.men >= 0.1 || i.qty !== 0).sort((a, b) => b.men - a.men).slice(0, 15);
+  $("dbgTable").innerHTML = "<tr><th>item</th><th>men</th><th>qty</th><th>prob</th><th>P(0)</th><th>shown</th></tr>" +
+    rows.map((i) => `<tr><td>${i.name}</td><td>${i.men}</td><td>${i.qty}</td><td>${i.qtyProb}</td><td>${i.p0}</td><td>${i.positive ? "yes" : ""}</td></tr>`).join("");
+}
+$("dbgOpt").onchange = () => { $("debug").classList.toggle("show", $("dbgOpt").checked); renderDebug(); };
+$("dimOpt").onchange = () => renderAny();
+function renderAny() { if (isSeg()) renderSegOrder(); else if (EST === "minimum_state") renderMinimumState(); else renderWhole(); }
+
+// transcript changed (interim or final) — each approach reacts differently
+function onTranscriptChanged() {
+  renderTranscript();
+  if (isSeg()) { renderSegOrder(); return; } // interim is display-only; segments are sent via the engine
+  if (EST === "minimum_state") { engine.setText(fullText(), performance.now()); minimumStatePump(); checkDoneOther(); return; }
+  if (!fullText().trim()) return;
+  sched.offer(fullText()); schedule(); armSettle(); checkDoneOther();
+}
+
+// ---------- ASR: Chrome Web Speech ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recGen = 0;
+function setupRec() {
+  const gen = ++recGen, r0 = new SR();
+  rec = r0; r0.lang = "en-US"; r0.interimResults = true; r0.continuous = true;
+  r0.onresult = (e) => {
+    if (gen !== recGen) return;
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) {
+        const t = r[0].transcript; finalText += t.endsWith(" ") ? t : t + " ";
+        for (const w of t.trim().split(/\s+/)) if (w) logSeg({ kind: "tok", text: " " + w }); // Chrome gives no word times: receive time only
+        logSeg({ kind: "final", text: t });
+        if (isSeg()) { seng.addSegment(t, performance.now()); syncCommits(); }
+      } else interim += r[0].transcript;
+    }
+    interimText = interim; logInterim(interim);
+    if (isSeg() && interim) { seng.onInterim(interim, performance.now()); armTick(); }
+    onTranscriptChanged();
+  };
+  r0.onerror = (e) => { if (gen !== recGen) return; if (e.error !== "no-speech" && e.error !== "aborted") $("msg").textContent = "Speech recognition error: " + e.error; };
+  r0.onend = () => { if (gen !== recGen) return; if (wantRestart) { try { r0.start(); } catch {} } else setRecording(false); };
+}
+// ---------- rate limits (server 429s and the client's recording cap) ----------
+const LIMIT_MSG = { daily_budget: "Today's demo quota is used up. Please try again tomorrow.", session_limit: "This session reached its usage limit. Please try again later.", ip_limit: "Too many requests right now. Please try again later." };
+let blocked = false, uttTimer = null;
+function onLimit(code) {
+  if (!LIMIT_MSG[code]) return false;
+  blocked = true; $("msg").textContent = LIMIT_MSG[code]; stopMic();
+  if (code === "daily_budget") $("mic").disabled = true;
+  return true;
+}
+function setRecording(on) {
+  recording = on; logSeg({ kind: "mic", on }); $("rec").classList.toggle("on", on); $("mic").textContent = on ? "Stop mic" : "Start mic";
+  clearTimeout(uttTimer);
+  if (on && LIM?.enabled) uttTimer = setTimeout(() => { if (recording) { stopMic(); $("msg").textContent = `One recording is limited to ${LIM.maxUtteranceS} seconds. Press the mic to continue.`; } }, LIM.maxUtteranceS * 1000);
+}
+// ---------- ASR: Soniox ----------
+function setSxStatus(s, d) {
+  sxStatus = s; sxDetail = d ?? "";
+  const b = $("sxStatus"); b.style.display = asrMode === "soniox" ? "" : "none";
+  b.textContent = "Soniox: " + s + (d ? " (" + d + ")" : ""); b.classList.toggle("mock", s === "error");
+  if (s === "error" && d && !onLimit(d)) $("msg").textContent = "Soniox error: " + d;
+  renderDebug();
+}
+let sxFinTimer = null, sxLastSeg = "", boundSeen = 0;
+let lastInterimLogged = "";
+function logInterim(t) { if (t !== lastInterimLogged) { lastInterimLogged = t; logSeg({ kind: "interim", text: t }); } }
+function armSxFinalize() {
+  const ms = CFG.SONIOX_FINALIZE_STABLE_MS;
+  if (ms == null || !sstate.nonFinal.trim() || (CFG.SONIOX_FINALIZE_NEED_PUNCT && !/[,.!?]\s*$/.test(sstate.nonFinal))) { clearTimeout(sxFinTimer); sxLastSeg = ""; return; }
+  if (sstate.segmentText === sxLastSeg) return;
+  sxLastSeg = sstate.segmentText; clearTimeout(sxFinTimer);
+  sxFinTimer = setTimeout(() => { sx?.finalize(); }, ms);
+}
+function onSonioxMessage(msg, audioMs) {
+  if (ignoreSx) return;
+  const now = performance.now(), r = sstate.feed(msg, audioMs);
+  lastFinished = null;
+  logSeg({ kind: "smsg", audioMs, tk: (msg.tokens ?? []).map((t) => [t.text, t.start_ms ?? null, t.end_ms ?? null, t.confidence ?? null, t.is_final ? 1 : 0]) }); // full message: enough to replay this session offline
+  armSxFinalize();
+  for (const t of r.finals) { finalText += t.text; logSeg({ kind: "tok", text: t.text, startMs: t.startMs, endMs: t.endMs, conf: t.conf, audioMs }); }
+  for (const b of sstate.boundaries.slice(boundSeen)) logSeg({ kind: "endpoint", segKind: b.kind, audioMs: b.audioMs, text: b.text });
+  boundSeen = sstate.boundaries.length;
+  interimText = sstate.nonFinal; logInterim(sstate.segmentText);
+  if (isSeg()) {
+    for (const seg of r.segments) { logSeg({ kind: "final", src: "soniox-" + seg.kind, text: seg.text }); seng.addSegment(seg.text, now); }
+    syncCommits();
+    if (sstate.segmentText) seng.onInterim(sstate.segmentText, now);
+    armTick();
+  }
+  onTranscriptChanged(); renderDebug();
+}
+const sxNew = () => new SonioxClient({ cfg: CFG, terms: SX.terms, onMessage: onSonioxMessage, onStatus: setSxStatus, getStartConfig: (k) => buildStartConfig(k, CFG, SX.terms) });
+$("asr").onchange = () => {
+  if (recording) { $("asr").value = asrMode; $("msg").textContent = "Stop the mic before switching ASR"; return; }
+  asrMode = $("asr").value; $("sxStatus").style.display = asrMode === "soniox" ? "" : "none";
+  if (asrMode === "soniox" && !SX.configured) $("msg").textContent = "SONIOX_API_KEY is not set (put a real key in .env and restart the server)";
+  renderDebug();
+};
+const finishAsr = () => { if (EST === "minimum_state") { engine.finish(performance.now()); minimumStatePump(); } };
+async function micSoniox() {
+  if (recording) { wantRestart = false; clearTimeout(sxFinTimer); sx?.stop(); setRecording(false); stopAudioRec(); finishAsr(); return; }
+  ignoreSx = false; sx = sxNew(); sstate.reset(); boundSeen = 0;
+  try { await sx.start(); setRecording(true); startAudioRec(); } catch (e) { if (!onLimit(e.message)) $("msg").textContent = "Soniox failed to start: " + (e.message ?? e); }
+}
+$("mic").onclick = () => {
+  if (blocked && !recording && $("mic").disabled) return;
+  if (!recording) { lastFinished = null; saveSession("start"); }
+  if (asrMode === "soniox") return micSoniox();
+  if (!SR) { $("msg").textContent = "This browser has no Web Speech API. Use Chrome."; return; }
+  if (recording) { wantRestart = false; rec.stop(); setRecording(false); finishAsr(); return; }
+  if (!rec) setupRec();
+  wantRestart = true; try { rec.start(); } catch {} setRecording(true);
+};
+function resetAll() {
+  epoch++; // responses for in-flight and speculative requests are ignored from now on
+  for (const t of [wakeTimer, settleTimer, minimumStateTimer, tickTimer, doneTimer]) clearTimeout(t);
+  stab.reset(); sched.reset(); stats.lastItems = []; engine.reset(); seng.reset(); sstate.reset(); boundSeen = 0; lastInterimLogged = "";
+  segLog.length = 0; seenEvents = 0; prevShown = new Map(); prevCommit.m = new Map(); rowOrder.clear(); lastAnswer.last = null;
+  if (recording) { logSeg({ kind: "mic", on: true, restart: true }); if (asrMode === "soniox") startAudioRec(); } // the audio clock restarts after a reset
+  finalText = interimText = "";
+  for (const r of rendered.values()) r.li.remove(); rendered.clear();
+  $("orders").innerHTML = ""; $("msg").textContent = ""; $("total").textContent = money(0); $("totalRow").classList.add("empty");
+  renderTranscript(); renderDebug(); if (!$("menuSec").hidden) renderMenu([]);
+}
+$("reset").onclick = () => {
+  saveSession("reset"); savedLen = 0; resetAll();
+  if (asrMode === "soniox") { if (recording && sx) sx.connect().catch(() => {}); return; }
+  if (recording && rec) { const old = rec; recGen++; try { old.abort(); } catch {} setTimeout(() => { if (!recording) return; setupRec(); try { rec.start(); } catch {} }, 200); }
+};
+// switching the approach resets the order (the approaches keep different internal state)
+$("approach").onchange = () => {
+  EST = $("approach").value; localStorage.setItem(LS_KEY, EST); showApproach();
+  const was = recording; $("reset").onclick();
+  if (was) $("msg").textContent = `Switched to ${EST}; order reset.`;
+};
+if (LIM?.public) $("privacy").hidden = false;
+if (LIM?.dailyExhausted) onLimit("daily_budget");
+async function refreshQuota() {
+  try { const c = await (await fetch("/api/config")).json(), l = c.limits, r = l?.remaining;
+    $("quota").textContent = !l?.enabled ? "limits: off" : `left: mic ${r?.micSec ?? "-"}s / orders ${r?.orders ?? "-"} / requests ${r?.segments ?? "-"} / IP requests ${r?.ipSegmentsPerH ?? "-"}${l.dailyExhausted ? " / closed for today" : ""}`; } catch {}
+}
+if (DEBUG) { refreshQuota(); setInterval(refreshQuota, 10000); }
+if (SX?.configured) { $("asr").value = "soniox"; $("asr").onchange(); }
+else if (!SR) $("msg").textContent = "This browser has no Web Speech API. Open in Chrome.";
+
+// ---------- menu panel (Burgers first, prices, items in the order highlighted) ----------
+const CAT_ORDER = ["Burgers", "Chicken", "Sides", "Drinks", "Desserts"];
+function renderMenu(list) {
+  const inCart = new Set((list ?? [...currentOrder()].map(([id]) => ({ id }))).map((d) => d.id)), box = $("menuList");
+  const groups = new Map(CAT_ORDER.map((c) => [c, []]));
+  for (const m of MENU) { if (!groups.has(m.category)) groups.set(m.category, []); groups.get(m.category).push(m); }
+  box.replaceChildren();
+  for (const [cat, items] of groups) {
+    if (!items.length) continue;
+    const h = document.createElement("h3"); h.textContent = cat; const ul = document.createElement("ul");
+    for (const m of items) {
+      const li = document.createElement("li"); li.classList.toggle("incart", inCart.has(m.id));
+      const a = document.createElement("span"), b = document.createElement("span"); a.textContent = m.name; b.className = "pr"; b.textContent = money(m.price);
+      li.append(a, b); ul.appendChild(li);
+    }
+    box.append(h, ul);
+  }
+}
+const toggleMenu = (open) => { $("menuSec").hidden = !open; $("menuBtn").setAttribute("aria-pressed", String(open)); document.querySelector("main").classList.toggle("menu-open", open); if (open) renderMenu(); };
+$("menuBtn").onclick = () => toggleMenu($("menuSec").hidden);
+if (matchMedia("(min-width:900px)").matches) toggleMenu(true);
+
+// ---------- Log panel: speech timeline / events / raw JSON ----------
+const KCOL = { final: "#5fd38d", endpoint: "#b38cff", send: "#4aa3ff", "send-spec": "#4aa3ff", answer: "#ffd24a", commit: "#ff7a1a" };
+const LANE = { final: 150, endpoint: 150, "send-spec": 172, send: 172, answer: 194, commit: 216 };
+const PPS = 140; // pixels per second
+let logTab = "timeline", sessionLog = null, renderT = null, sessionList = [];
+const viewLog = () => (sessionLog ? sessionLog.log : segLog);
+const exportObj = () => sessionLog ?? { exportedAt: new Date().toISOString(), model, estimator: EST, cart: [...currentOrder()], processed: seng.processed, log: segLog };
+$("tlLegend").innerHTML = [["word", "#9a8f84"], ["interim (red = revised)", "#8d8379"], ["final", KCOL.final], ["endpoint", KCOL.endpoint], ["send (hollow = speculative)", KCOL.send], ["answer", KCOL.answer], ["commit", KCOL.commit]].map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join("");
+const mk = (cls, style, text, title) => { const e = document.createElement("div"); e.className = "tlc " + cls; Object.assign(e.style, style); if (text != null) e.textContent = text; if (title) e.title = title; return e; };
+function renderTimeline() {
+  const log = viewLog(), tl = buildTimeline(log), inner = $("tlInner");
+  $("logStats").textContent = log.length ? statsLine(timelineStats(log)) : "No events yet. Press Start mic and talk.";
+  inner.replaceChildren();
+  inner.style.width = Math.max(600, (tl.tEnd / 1000 + 2) * PPS) + "px";
+  const x = (t) => (t / 1000) * PPS;
+  for (let s = 0; s <= tl.tEnd / 1000 + 1; s++) { const g = mk("tlgrid", { left: s * PPS + "px" }); g.style.padding = "0"; inner.append(g); inner.append(Object.assign(mk("tltick", { left: s * PPS + "px", padding: "0 0 0 2px" }, s + "s"), { className: "tltick" })); }
+  tl.interims.forEach((it, i) => {
+    const e = mk("tli", { left: x(it.t) + "px", top: 4 + (i % 3) * 24 + "px" }); e.title = it.text;
+    if (it.removed) { const r = document.createElement("span"); r.className = "rm"; r.textContent = it.removed.trim().slice(-24) + " "; e.append(r); }
+    const a = document.createElement("span"); a.className = "ad"; a.textContent = (it.add || "·").trim().slice(-40) || "·"; e.append(a); inner.append(e);
+  });
+  for (const w of tl.words) inner.append(mk("tlw" + (w.approx ? " approx" : ""), { left: x(w.t) + "px", width: Math.max(26, x(w.end - w.t)) + "px" }, w.text, `${w.text}  ${(w.t / 1000).toFixed(2)}s${w.approx ? " (receive time)" : ""}`));
+  for (const p of tl.pauses) {
+    if (p.ms <= 0) continue;
+    const long = p.ms >= 300;
+    inner.append(mk("tlp" + (long ? " long" : ""), { left: x(p.from) + "px", width: Math.max(2, x(p.to - p.from)) + "px" }, null, p.ms + " ms"));
+    if (long) inner.append(mk("tlpl", { left: x(p.from) + "px" }, p.ms + "ms"));
+  }
+  for (const m of tl.markers) { const e = mk("tlm" + (m.kind === "send-spec" ? " hollow" : ""), { left: x(m.t) + "px", top: (LANE[m.kind] ?? 150) + "px", "--c": KCOL[m.kind] ?? "#999" }, m.label, `${m.kind} ${(m.t / 1000).toFixed(2)}s: ${m.label}`); inner.append(e); }
+  for (const m of tl.mics) inner.append(mk("tlm", { left: x(m.t) + "px", top: "236px", "--c": "#e5484d" }, m.on ? "mic on" : "mic off"));
+  if ($("follow").checked && !sessionLog) $("tlScroll").scrollLeft = $("tlScroll").scrollWidth;
+}
+function renderEvents() {
+  const log = viewLog(), t0 = (log.find((e) => e.kind === "mic" && e.on) ?? log[0])?.ms ?? 0;
+  const kinds = [...new Set(log.map((e) => e.kind))].sort(), sel = $("evFilter"), cur = sel.value;
+  sel.replaceChildren(new Option("all", ""), ...kinds.map((k) => new Option(k, k))); sel.value = kinds.includes(cur) ? cur : "";
+  const rows = log.filter((e) => !sel.value || e.kind === sel.value).slice().reverse().slice(0, 500);
+  const skip = new Set(["ms", "at", "kind", "text"]);
+  $("evTable").innerHTML = "<tr><th>t (s)</th><th>kind</th><th>text</th><th>details</th></tr>" + rows.map((e) => {
+    const d = Object.entries(e).filter(([k]) => !skip.has(k)).map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`).join(" ").slice(0, 220);
+    const esc = (v) => String(v ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    return `<tr><td>${((e.ms - t0) / 1000).toFixed(2)}</td><td>${e.kind}</td><td>${esc(e.text)}</td><td class="d">${esc(d)}</td></tr>`;
+  }).join("");
+  $("logStats").textContent = `${log.length} events${rows.length < log.length && !sel.value ? " (newest 500 shown)" : ""}`;
+}
+function renderRaw() { $("rawText").value = JSON.stringify(exportObj(), null, 1); $("logStats").textContent = `${viewLog().length} events | ${$("rawText").value.length.toLocaleString()} bytes`; }
+function renderLog() {
+  clearTimeout(renderT); if ($("logPanel").hidden) return;
+  $("tlWrap").hidden = logTab !== "timeline"; $("evWrap").hidden = logTab !== "events"; $("rawWrap").hidden = logTab !== "raw";
+  $("tlWrap").style.display = logTab === "timeline" ? "flex" : "none"; $("followLbl").hidden = logTab !== "timeline"; $("evFilterLbl").hidden = logTab !== "events";
+  document.querySelectorAll("#logBar .tab").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === logTab)));
+  ({ timeline: renderTimeline, events: renderEvents, raw: renderRaw })[logTab]();
+}
+const pokeLog = () => { if (!$("logPanel").hidden && !sessionLog && !renderT) renderT = setTimeout(() => { renderT = null; renderLog(); }, 250); };
+const _push = segLog.push.bind(segLog); segLog.push = (...a) => { const r = _push(...a); pokeLog(); return r; }; // live follow: re-render when events arrive
+document.querySelectorAll("#logBar .tab").forEach((b) => (b.onclick = () => { logTab = b.dataset.tab; renderLog(); }));
+$("evFilter").onchange = renderLog; $("follow").onchange = renderLog;
+$("copyLog").onclick = async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(exportObj(), null, 1)); $("msg").textContent = `Log copied (${viewLog().length} events)`; } catch (e) { $("msg").textContent = "Copy failed: " + e.message; }
+};
+$("dlLog").onclick = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(exportObj(), null, 1)], { type: "application/json" }));
+  a.download = `drivethru-log-${new Date().toISOString().replace(/[:.]/g, "-")}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+async function loadSessions() {
+  if (LIM?.public) { $("logSession").disabled = true; $("logSession").title = "Disabled in public mode"; return; }
+  try {
+    const d = await (await fetch("/api/sessions")).json(); sessionList = d.sessions ?? [];
+    $("logSession").replaceChildren(new Option("Live (this page)", ""), ...sessionList.map((x) => new Option(`${x.name.replace(/\.json$/, "").replace(/T(\d\d)-(\d\d)-(\d\d)-\d+Z/, " $1:$2:$3Z")} (${Math.round(x.size / 1024)}KB)`, x.name)));
+  } catch { $("logSession").disabled = true; }
+}
+$("logSession").onchange = async () => {
+  const f = $("logSession").value; sessionLog = null;
+  if (f) { try { sessionLog = await (await fetch("/api/sessions/" + encodeURIComponent(f))).json(); if (!Array.isArray(sessionLog.log)) sessionLog = null; } catch { sessionLog = null; } }
+  $("tlScroll").scrollLeft = 0; renderLog();
+};
+const toggleLog = (open) => { $("logPanel").hidden = !open; $("logBtn").setAttribute("aria-pressed", String(open)); if (open) { loadSessions(); renderLog(); } };
+$("logBtn").onclick = () => toggleLog($("logPanel").hidden);
+// drag the grip to resize the panel
+$("logGrip").onpointerdown = (e) => {
+  const startY = e.clientY, startH = $("logPanel").offsetHeight; $("logGrip").setPointerCapture(e.pointerId);
+  $("logGrip").onpointermove = (m) => { $("logPanel").style.height = Math.min(innerHeight * 0.85, Math.max(160, startH + (startY - m.clientY))) + "px"; };
+  $("logGrip").onpointerup = () => { $("logGrip").onpointermove = null; };
+};
+if (new URLSearchParams(location.search).has("log")) toggleLog(true);
+
+
+// ---------- audio recording + "Save as test case" (recorded set) ----------
+let arec = null, achunks = [], astream = null;
+async function startAudioRec() { // a second, separate mic stream just for the webm copy (Soniox accepts webm directly); the permission is already granted
+  stopAudioRec(); const chunks = achunks = []; // new array each session: a snapshot holding the old one keeps receiving its late chunks
+  try {
+    astream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm";
+    arec = new MediaRecorder(astream, { mimeType: mime }); arec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); }; arec.start(1000);
+  } catch { arec = null; }
+}
+function stopAudioRec() { try { if (arec && arec.state !== "inactive") arec.stop(); } catch {} astream?.getTracks().forEach((t) => t.stop()); astream = null; }
+async function audioBlob(chunks = achunks) {
+  if (chunks === achunks && arec && arec.state === "recording") await new Promise((r) => { arec.addEventListener("dataavailable", r, { once: true }); arec.requestData(); });
+  return chunks.length ? new Blob(chunks, { type: "audio/webm" }) : null;
+}
+/** Soniox messages of the current mic session, rebuilt from the log (smsg events) in the replay format of data/recorded/*.json. */
+function recordedMsgs(log = segLog) {
+  let from = 0; log.forEach((e, i) => { if (e.kind === "mic" && e.on) from = i; });
+  const mic = log[from]?.ms ?? 0;
+  return log.slice(from).filter((e) => e.kind === "smsg").map((e) => ({ t: Math.round(e.ms - mic), audioMs: e.audioMs, tokens: e.tk.map(([text, s, en, c, f]) => ({ text, start_ms: s, end_ms: en, ...(c != null ? { confidence: c } : {}), is_final: !!f })) }));
+}
+function tcRow(id = "", qty = 1) {
+  const r = document.createElement("span"); r.className = "tcRow";
+  const sel = document.createElement("select"); sel.append(new Option("(item)", "")); for (const m of MENU) sel.append(new Option(`${m.name}`, m.id)); sel.value = id;
+  const q = document.createElement("input"); q.type = "number"; q.min = 1; q.max = 12; q.value = qty;
+  const x = document.createElement("button"); x.className = "sm"; x.textContent = "x"; x.onclick = () => r.remove();
+  r.append(sel, q, x); $("tcRows").append(r);
+}
+let tcSnap = null; // the finished-order snapshot in use by the open Save box, if any
+$("saveCase").onclick = () => {
+  tcSnap = !recordedMsgs().length && lastFinished && recordedMsgs(lastFinished.log).length ? lastFinished : null;
+  if (!tcSnap && !recordedMsgs().length) { $("msg").textContent = "Nothing to save: record with the Soniox ASR first (Chrome sessions have no token timing)."; return; }
+  $("tcRows").replaceChildren(); for (const [id, q] of (tcSnap ? tcSnap.cart : currentOrder())) tcRow(id, q); if (!$("tcRows").children.length) tcRow();
+  $("tcMsg").textContent = ""; $("tcBox").hidden = false;
+};
+$("tcAdd").onclick = () => tcRow(); $("tcCancel").onclick = () => { $("tcBox").hidden = true; };
+$("tcSave").onclick = async () => {
+  const expected = [...$("tcRows").children].map((r) => ({ id: r.querySelector("select").value, qty: Number(r.querySelector("input").value) })).filter((e) => e.id && e.qty >= 1);
+  if (!expected.length) { $("tcMsg").textContent = "Pick at least one item."; return; }
+  const snap = tcSnap && tcSnap === lastFinished ? tcSnap : null;
+  const body = { expected, note: $("tcNote").value, utterance: (snap ? snap.text : finalText).trim(), msgs: snap ? recordedMsgs(snap.log) : recordedMsgs() };
+  try {
+    const blob = await audioBlob(snap ? snap.chunks : achunks); let audio;
+    const r = await fetch("/api/recorded", { method: "POST", body: JSON.stringify(body) }), d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    if (blob) { const name = d.file.replace(/\.json$/, ".webm"); const ar = await fetch("/api/recorded/" + name, { method: "POST", body: blob }); if (ar.ok) audio = name; }
+    $("tcMsg").textContent = `Saved data/recorded/${d.file}${audio ? " + audio" : " (no audio)"}${snap ? " (saved the finished order)" : ""}`; $("tcNote").value = "";
+    if (snap) { lastFinished = null; tcSnap = null; }
+  } catch (e) { $("tcMsg").textContent = "Save failed: " + e.message; }
+};
+
+// hook for screenshots / UI tests: ?uitest
+if (new URLSearchParams(location.search).has("uitest")) window.__ui = { openSession: async (f) => { toggleLog(true); await loadSessions(); $("logSession").value = f; await $("logSession").onchange(); }, seng, renderSegOrder, renderAny, stab, engine, finish: () => { $("doneOverlay").style.display = "flex"; }, setTranscript: (f, i = "") => { finalText = f; interimText = i; renderTranscript(); } };
+</script>
+</body>
+</html>
